@@ -87,6 +87,8 @@
     projects.forEach((p, j) => {
       p.classList.toggle("is-active", j === i);
       p.classList.toggle("is-past", j < i);
+      p.classList.toggle("is-prev", j === i - 1);
+      p.classList.toggle("is-next", j === i + 1);
       p.inert = j !== i;
     });
     indexLinks.forEach((a, j) => a.classList.toggle("is-active", j === i));
@@ -101,7 +103,7 @@
   }
   function setMode() {
     if (big.matches) { active = -1; onScroll(); if (active < 0) activate(0); }
-    else { active = -1; projects.forEach((p) => { p.classList.remove("is-active", "is-past"); p.inert = false; }); }
+    else { active = -1; projects.forEach((p) => { p.classList.remove("is-active", "is-past", "is-prev", "is-next"); p.inert = false; }); }
   }
   indexLinks.forEach((a, i) => a.addEventListener("click", (e) => {
     if (!big.matches) return;
@@ -112,4 +114,23 @@
   addEventListener("scroll", onScroll, { passive: true });
   big.addEventListener("change", setMode);
   setMode();
+
+  /* Fill-in-the-blanks form: no server, it opens the visitor's email app with the message written out */
+  const form = document.querySelector(".madlib");
+  if (form) {
+    const status = form.querySelector(".madlib-status");
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const f = Object.fromEntries(new FormData(form));
+      const name = (f.name || "").trim(), email = (f.email || "").trim();
+      form.elements.name.setAttribute("aria-invalid", !name);
+      form.elements.email.setAttribute("aria-invalid", !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email));
+      if (!name) { status.textContent = "Add your name first."; form.elements.name.focus(); return; }
+      if (form.elements.email.getAttribute("aria-invalid") === "true") { status.textContent = "That email doesn't look right. Check it and press Send again."; form.elements.email.focus(); return; }
+      const co = (f.company || "").trim();
+      const body = `Hi Guru,\n\nI'm ${name}${co ? " from " + co : ""}.\nI'd like to talk about ${f.topic}, ideally ${f.when}.\nYou can reach me at ${email}.\n`;
+      location.href = `mailto:gurunagarajan2007@gmail.com?subject=${encodeURIComponent("Website enquiry from " + name)}&body=${encodeURIComponent(body)}`;
+      status.textContent = `Thanks, ${name.split(" ")[0]}. Your email app should open with the message ready to send.`;
+    });
+  }
 })();

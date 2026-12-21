@@ -15,7 +15,9 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Caveat:wght@500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="/img/me-portrait-520.webp" imagesrcset="/img/me-portrait-520.webp 520w, /img/me-portrait-960.webp 952w" imagesizes="(max-width: 700px) 70vw, 360px">
   <link rel="stylesheet" href="/style.css">
   <script>
@@ -113,7 +115,7 @@
 
         <article class="project" id="p2" data-title="INNOV8 Club">
           <figure class="finder shot">
-            <img src="/img/work-innov8-720.webp" srcset="/img/work-innov8-720.webp 720w, /img/work-innov8-1280.webp 1280w" sizes="(max-width: 960px) 92vw, 46vw" width="1280" height="640" loading="lazy"
+            <img src="/img/work-innov8-720.webp" srcset="/img/work-innov8-720.webp 720w, /img/work-innov8-1280.webp 1280w" sizes="(max-width: 960px) 92vw, 46vw" width="1280" height="800" loading="lazy"
               alt="INNOV8 Club home page with the headline Make what's next beside a sphere of purple particles">
           </figure>
           <div class="project-text">
@@ -250,10 +252,21 @@
       <div>
         <h2 id="connect-h" class="sec-label mono">Connect</h2>
         <p class="connect-big">Let's build yours.</p>
-        <p class="connect-sub">Tell me what you sell and how your customers buy today. I'll reply with what I'd build and what it costs.</p>
+        <form class="madlib" novalidate aria-label="Write to Guru">
+          <p>Hi Guru,<br>
+            I'm <label class="sr-only" for="ml-name">Your name</label><input id="ml-name" name="name" placeholder="your name" autocomplete="name" required>
+            from <label class="sr-only" for="ml-co">Company</label><input id="ml-co" name="company" placeholder="company" autocomplete="organization">.<br>
+            I'd like to talk about <label class="sr-only" for="ml-topic">Topic</label><select id="ml-topic" name="topic"><option>a new website</option><option>an online store</option><option>a web app</option><option>fixing my current site</option><option>something else</option></select>,<br>
+            ideally <label class="sr-only" for="ml-when">When</label><select id="ml-when" name="when"><option>as soon as possible</option><option>this month</option><option>next month</option><option>whenever suits you</option></select>.<br>
+            You can reach me at <label class="sr-only" for="ml-email">Your email</label><input id="ml-email" name="email" type="email" placeholder="your email" autocomplete="email" required>.
+          </p>
+          <button type="submit" class="send"><span aria-hidden="true">↳</span> Send</button>
+          <p class="madlib-status" role="status" aria-live="polite"></p>
+        </form>
+        <p class="or mono">or write directly</p>
         <a class="mail" href="mailto:gurunagarajan2007@gmail.com?subject=Website%20enquiry" data-scramble="gurunagarajan2007@gmail.com">gurunagarajan2007@gmail.com</a>
         <p class="connect-links mono"><a href="https://github.com/guruPrasath4707" target="_blank" rel="noopener">GitHub ↗</a> <a href="https://oasis-it-store-sample.vercel.app" target="_blank" rel="noopener">Oasis sample ↗</a> <a href="https://innov8-club.vercel.app" target="_blank" rel="noopener">INNOV8 ↗</a></p>
-        <p class="hand note note-mail">↑ the fastest way to reach me</p>
+        <p class="hand note note-mail">↑ straight to my inbox</p>
       </div>
       <figure class="finder connect-photo">
         <img src="/img/me-desk-420.webp" srcset="/img/me-desk-420.webp 420w, /img/me-desk-720.webp 644w" sizes="(max-width: 960px) 70vw, 26vw" width="644" height="1199" loading="lazy" alt="Guru Prasath N sitting on a desk in a computer lab, looking to the side">
