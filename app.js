@@ -1,0 +1,115 @@
+(() => {
+  const root = document.documentElement;
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#/_";
+
+  /* Text scramble, as on the reference sites: letters resolve left to right */
+  function scramble(el, finalText, duration = 600) {
+    if (reduced) { el.textContent = finalText; return; }
+    const start = performance.now();
+    const keep = el.innerHTML;
+    const tick = (now) => {
+      const p = Math.min(1, (now - start) / duration);
+      const reveal = Math.floor(p * finalText.length);
+      el.textContent = finalText.split("").map((c, i) => (i < reveal || c === " " ? c : GLYPHS[(Math.random() * GLYPHS.length) | 0])).join("");
+      if (p < 1) requestAnimationFrame(tick); else el.innerHTML = keep;
+    };
+    requestAnimationFrame(tick);
+  }
+  document.querySelectorAll("[data-scramble]").forEach((el) => {
+    let busy = false;
+    el.addEventListener("mouseenter", () => {
+      if (busy) return;
+      busy = true;
+      scramble(el, el.dataset.scramble, 450);
+      setTimeout(() => (busy = false), 500);
+    });
+  });
+
+  /* Preloader: 000 → 100, once per session */
+  if (root.classList.contains("is-loading")) {
+    const loader = document.querySelector(".loader");
+    const count = loader.querySelector(".loader-count");
+    scramble(loader.querySelector(".loader-name"), "GURU PRASATH N", 900);
+    const t0 = performance.now(), D = 1000;
+    const step = (now) => {
+      const p = Math.min(1, (now - t0) / D);
+      count.textContent = String(Math.round(p * 100)).padStart(3, "0") + " / 100";
+      if (p < 1) requestAnimationFrame(step);
+      else {
+        loader.classList.add("done");
+        root.classList.remove("is-loading");
+        try { sessionStorage.setItem("gp-loaded", "1"); } catch (e) {}
+      }
+    };
+    requestAnimationFrame(step);
+  }
+
+  /* Live clock in Indian Standard Time */
+  const clock = document.querySelector(".clock");
+  const fmt = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false });
+  const tickClock = () => { const now = new Date(); clock.textContent = fmt.format(now); clock.dateTime = now.toISOString(); };
+  tickClock();
+  setInterval(tickClock, 1000);
+
+  /* Current section in the HUD nav */
+  const navLinks = [...document.querySelectorAll(".hud-nav a")];
+  const sections = navLinks.map((a) => document.querySelector(a.getAttribute("href")));
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) navLinks.forEach((a) => a.classList.toggle("is-current", a.getAttribute("href") === "#" + e.target.id));
+    });
+  }, { rootMargin: "-45% 0px -50% 0px" });
+  sections.forEach((s) => s && io.observe(s));
+
+  /* Work: scroll position picks the active project (large screens only) */
+  const work = document.querySelector(".work");
+  const projects = [...document.querySelectorAll(".project")];
+  const indexLinks = [...document.querySelectorAll(".index a")];
+  const ghost = document.querySelector(".ghost span");
+  const counter = document.querySelector(".counter b");
+  const big = matchMedia("(min-width: 1000px)");
+  let active = -1;
+
+  function setGhost(text) {
+    ghost.textContent = "";
+    [...text].forEach((c, i) => {
+      const s = document.createElement("span");
+      s.className = "ch";
+      s.textContent = c === " " ? "\u00a0" : c;
+      s.style.animationDelay = i * 28 + "ms";
+      ghost.appendChild(s);
+    });
+  }
+  function activate(i) {
+    if (i === active) return;
+    active = i;
+    projects.forEach((p, j) => {
+      p.classList.toggle("is-active", j === i);
+      p.classList.toggle("is-past", j < i);
+      p.inert = j !== i;
+    });
+    indexLinks.forEach((a, j) => a.classList.toggle("is-active", j === i));
+    counter.textContent = String(i + 1).padStart(2, "0");
+    setGhost(projects[i].dataset.title);
+  }
+  function onScroll() {
+    if (!big.matches) return;
+    const r = work.getBoundingClientRect();
+    const progress = Math.min(0.999, Math.max(0, -r.top / (r.height - innerHeight)));
+    activate(Math.floor(progress * projects.length));
+  }
+  function setMode() {
+    if (big.matches) { active = -1; onScroll(); if (active < 0) activate(0); }
+    else { active = -1; projects.forEach((p) => { p.classList.remove("is-active", "is-past"); p.inert = false; }); }
+  }
+  indexLinks.forEach((a, i) => a.addEventListener("click", (e) => {
+    if (!big.matches) return;
+    e.preventDefault();
+    const top = work.getBoundingClientRect().top + scrollY + (i + 0.5) * ((work.offsetHeight - innerHeight) / projects.length);
+    scrollTo({ top, behavior: reduced ? "auto" : "smooth" });
+  }));
+  addEventListener("scroll", onScroll, { passive: true });
+  big.addEventListener("change", setMode);
+  setMode();
+})();
