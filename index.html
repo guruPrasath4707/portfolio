@@ -7,8 +7,8 @@
   <meta name="description" content="Guru Prasath N builds working websites: an e-commerce store with a PC builder, a live community registration platform, and data dashboards. React, Next.js, Node.js and Python.">
   <meta property="og:title" content="Guru Prasath N · Freelance web developer">
   <meta property="og:description" content="I build working websites, not mockups. Six projects, two of them live.">
-  <meta property="og:image" content="https://guru-prasath-portfolio-bay.vercel.app/img/og.jpg">
-  <meta property="og:url" content="https://guru-prasath-portfolio-bay.vercel.app/">
+  <meta property="og:image" content="https://guru-prasath-n.vercel.app/img/og.jpg">
+  <meta property="og:url" content="https://guru-prasath-n.vercel.app/">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#070b12">
@@ -25,7 +25,7 @@
     try { if (!sessionStorage.getItem("gp-loaded") && !matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("is-loading"); } catch (e) {}
   </script>
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"Person","name":"Guru Prasath N","jobTitle":"Freelance web developer","image":"https://guru-prasath-portfolio-bay.vercel.app/img/me-portrait-960.webp","email":"mailto:gurunagarajan2007@gmail.com","sameAs":["https://github.com/guruPrasath4707"],"knowsAbout":["React","Next.js","TypeScript","Node.js","Express","FastAPI","MongoDB","Firebase"]}
+  {"@context":"https://schema.org","@type":"Person","name":"Guru Prasath N","jobTitle":"Freelance web developer","image":"https://guru-prasath-n.vercel.app/img/me-portrait-960.webp","email":"mailto:gurunagarajan2007@gmail.com","sameAs":["https://github.com/guruPrasath4707"],"knowsAbout":["React","Next.js","TypeScript","Node.js","Express","FastAPI","MongoDB","Firebase"]}
   </script>
 </head>
 <body>
@@ -252,7 +252,7 @@
       <div>
         <h2 id="connect-h" class="sec-label mono">Connect</h2>
         <p class="connect-big">Let's build yours.</p>
-        <form class="madlib" novalidate aria-label="Write to Guru">
+        <form class="madlib" action="mailto:gurunagarajan2007@gmail.com?subject=Website%20enquiry" method="post" enctype="text/plain" aria-label="Write to Guru">
           <p>Hi Guru,<br>
             I'm <label class="sr-only" for="ml-name">Your name</label><input id="ml-name" name="name" placeholder="your name" autocomplete="name" required>
             from <label class="sr-only" for="ml-co">Company</label><input id="ml-co" name="company" placeholder="company" autocomplete="organization">.<br>
@@ -262,6 +262,7 @@
           </p>
           <button type="submit" class="send"><span aria-hidden="true">↳</span> Send</button>
           <p class="madlib-status" role="status" aria-live="polite"></p>
+          <p class="madlib-alt" hidden>Nothing opened? <a class="alt-gmail" target="_blank" rel="noopener">Open it in Gmail</a> or <button type="button" class="alt-copy">copy the message</button></p>
         </form>
         <p class="or mono">or write directly</p>
         <a class="mail" href="mailto:gurunagarajan2007@gmail.com?subject=Website%20enquiry" data-scramble="gurunagarajan2007@gmail.com">gurunagarajan2007@gmail.com</a>

@@ -2,14 +2,14 @@
 
 Personal portfolio of **Guru Prasath N**, freelance web developer and CSE (AI & ML) student.
 
-**Live:** https://guru-prasath-portfolio-bay.vercel.app
+**Live:** https://guru-prasath-n.vercel.app
 
 ## What's in it
 
-- **Hero:** name in large condensed type around a portrait, with handwritten notes.
-- **Work (06):** a scroll-driven "viewfinder" on large screens. The active project's screenshot sits in a bracket frame, its name runs huge and blurred behind it, and an index list and counter track your place. On phones and tablets it becomes stacked cards.
+- **Hero:** name in large Clash Display type around a portrait, with handwritten notes.
+- **Work (06):** a scroll-driven "viewfinder" on large screens. The active project's screenshot sits in a bracket frame with the previous and next ones tilted above and below, its name runs huge and blurred behind it, and an index list and counter track your place. On phones and tablets it becomes stacked cards.
 - **Profile:** a short bio, a four-step process with hand-drawn icons, and the tools I use.
-- **Connect:** email, GitHub and live project links.
+- **Connect:** a fill-in-the-blanks form, email, GitHub and live project links. The form has no server: it opens the visitor's email app with the message written out, with Gmail and copy as fallbacks.
 - **Small details:** a 0–100 loader (once per session), a live IST clock, scramble-on-hover labels, and a wobble filter that gives the line icons a hand-drawn feel.
 
 Projects shown:
@@ -24,7 +24,7 @@ Projects shown:
 
 Plain HTML, CSS and JavaScript. No framework and no build step.
 
-- **Fonts:** Bricolage Grotesque, JetBrains Mono and Caveat (Google Fonts).
+- **Fonts:** Clash Display and Satoshi (Fontshare), JetBrains Mono and Caveat (Google Fonts).
 - **Images:** WebP at two sizes, with `srcset`.
 - **Accessibility:** respects `prefers-reduced-motion`, has visible keyboard focus, and the content works without JavaScript.
 
@@ -36,9 +36,7 @@ npx http-server . -p 4300
 
 ## Deploy
 
-```bash
-npx vercel --prod
-```
+Every push to `main` deploys to Vercel automatically.
 
 ## Credits
 

@@ -272,3 +272,8 @@ body::after {
   .js .project .shot { transition: opacity .55s ease, transform .8s cubic-bezier(.2, .8, .2, 1), filter .6s ease; }
   .js .project.is-active .shot { filter: none; }
 }
+
+/* Contact form fallbacks, shown after Send for visitors without an email app */
+.madlib .madlib-alt { margin-top: 6px; font: 400 16px/1.5 var(--text); letter-spacing: 0; color: var(--dim); }
+.madlib .madlib-alt[hidden] { display: none; }
+.madlib-alt a, .madlib-alt button { font: inherit; padding: 0; background: none; border: 0; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }

@@ -118,9 +118,18 @@
   /* Fill-in-the-blanks form: no server, it opens the visitor's email app with the message written out */
   const form = document.querySelector(".madlib");
   if (form) {
+    form.noValidate = true; // the script shows its own messages; without it the browser's checks apply
+    const TO = "gurunagarajan2007@gmail.com";
     const status = form.querySelector(".madlib-status");
+    const alt = form.querySelector(".madlib-alt");
+    let message = "";
+    form.querySelector(".alt-copy").addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(message); status.textContent = `Message copied. Paste it into an email to ${TO}.`; }
+      catch (err) { status.textContent = `Copying was blocked. Please write to ${TO} directly.`; }
+    });
     form.addEventListener("submit", (e) => {
       e.preventDefault();
+      alt.hidden = true;
       const f = Object.fromEntries(new FormData(form));
       const name = (f.name || "").trim(), email = (f.email || "").trim();
       form.elements.name.setAttribute("aria-invalid", !name);
@@ -129,7 +138,11 @@
       if (form.elements.email.getAttribute("aria-invalid") === "true") { status.textContent = "That email doesn't look right. Check it and press Send again."; form.elements.email.focus(); return; }
       const co = (f.company || "").trim();
       const body = `Hi Guru,\n\nI'm ${name}${co ? " from " + co : ""}.\nI'd like to talk about ${f.topic}, ideally ${f.when}.\nYou can reach me at ${email}.\n`;
-      location.href = `mailto:gurunagarajan2007@gmail.com?subject=${encodeURIComponent("Website enquiry from " + name)}&body=${encodeURIComponent(body)}`;
+      const subject = encodeURIComponent("Website enquiry from " + name);
+      message = body;
+      form.querySelector(".alt-gmail").href = `https://mail.google.com/mail/?view=cm&fs=1&to=${TO}&su=${subject}&body=${encodeURIComponent(body)}`;
+      alt.hidden = false;
+      location.href = `mailto:${TO}?subject=${subject}&body=${encodeURIComponent(body)}`;
       status.textContent = `Thanks, ${name.split(" ")[0]}. Your email app should open with the message ready to send.`;
     });
   }
