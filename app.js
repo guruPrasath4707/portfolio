@@ -26,12 +26,23 @@
     });
   });
 
+  /* Personal link for a client: /?for=oasis greets them and fills in the form */
+  const CLIENTS = { oasis: { greet: "Hi Oasis team! Your sample store is ready to try.", company: "Oasis IT Store", topic: "an online store" } };
+  const client = CLIENTS[(new URLSearchParams(location.search).get("for") || "").toLowerCase()];
+  if (client) {
+    const g = document.querySelector(".greet");
+    g.textContent = client.greet;
+    g.hidden = false;
+    document.getElementById("ml-co").value = client.company;
+    document.getElementById("ml-topic").value = client.topic;
+  }
+
   /* Preloader: 000 → 100, once per session */
   if (root.classList.contains("is-loading")) {
     const loader = document.querySelector(".loader");
     const count = loader.querySelector(".loader-count");
-    scramble(loader.querySelector(".loader-name"), "GURU PRASATH N", 900);
-    const t0 = performance.now(), D = 1000;
+    scramble(loader.querySelector(".loader-name"), "GURU PRASATH N", 600);
+    const t0 = performance.now(), D = 700;
     const step = (now) => {
       const p = Math.min(1, (now - t0) / D);
       count.textContent = String(Math.round(p * 100)).padStart(3, "0") + " / 100";
@@ -61,6 +72,12 @@
     });
   }, { rootMargin: "-45% 0px -50% 0px" });
   sections.forEach((s) => s && io.observe(s));
+
+  /* From the profile down, the corner labels sit on a solid bar so headings don't run through them */
+  const hud = document.querySelector(".hud"), profile = document.getElementById("profile");
+  const solid = () => hud.classList.toggle("hud-solid", profile.getBoundingClientRect().top < 90);
+  addEventListener("scroll", solid, { passive: true });
+  solid();
 
   /* Work: scroll position picks the active project (large screens only) */
   const work = document.querySelector(".work");

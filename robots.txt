@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://guru-prasath-n.vercel.app/sitemap.xml

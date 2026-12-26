@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How I built the Oasis IT Store sample · Guru Prasath N</title>
+  <meta name="description" content="A working sample store for a Chennai computer shop: a PC builder that catches parts that don't fit, orders that reach WhatsApp complete, and prices staff can update themselves.">
+  <link rel="canonical" href="https://guru-prasath-n.vercel.app/oasis">
+  <meta property="og:title" content="How I built the Oasis IT Store sample">
+  <meta property="og:description" content="A PC builder that catches parts that don't fit, orders that reach WhatsApp complete, and prices staff update themselves. Try it.">
+  <meta property="og:image" content="https://guru-prasath-n.vercel.app/img/og-oasis.jpg">
+  <meta property="og:url" content="https://guru-prasath-n.vercel.app/oasis">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#070b12">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <!-- Fonts load without holding up the page -->
+  <!-- Two requests on purpose: asked for together, Fontshare returned the wrong families -->
+  <link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&display=swap" rel="stylesheet"><link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="case">
+<a class="skip" href="#case-h">Skip to content</a>
+<header class="hud hud-solid">
+  <a href="/" class="hud-id">
+    <span class="mono">Guru Prasath N</span>
+    <span class="mono dim">Freelance web developer</span>
+  </a>
+  <nav class="hud-nav" aria-label="Site">
+    <a href="/#work" class="mono">All work</a>
+    <a href="/#connect" class="mono">Connect</a>
+  </nav>
+</header>
+
+<main>
+  <section class="case-hero" aria-labelledby="case-h">
+    <h1 id="case-h">Oasis IT Store</h1>
+    <div class="case-intro">
+      <p class="big">A working sample store for a computer shop on Anna Salai, Chennai, built from the shop's own design mock-up.</p>
+      <div>
+        <p>Oasis asked on Instagram for web developers. Instead of sending a proposal, I built the store so they could try it on a phone.</p>
+        <p class="cta-row"><a class="btn btn-main" href="https://oasis-it-store-sample.vercel.app" target="_blank" rel="noopener">Open the store</a> <a class="btn" href="https://oasis-it-store-sample.vercel.app/build" target="_blank" rel="noopener">Open the PC builder</a></p>
+      </div>
+    </div>
+    <figure class="finder case-shot">
+      <img src="/img/work-oasis-1280.webp" srcset="/img/work-oasis-720.webp 720w, /img/work-oasis-1280.webp 1280w" sizes="94vw" width="1280" height="800" fetchpriority="high" alt="Oasis IT Store sample home page: a grid of computer-part categories on green podiums">
+    </figure>
+  </section>
+
+  <section class="case-row" aria-labelledby="fit-h">
+    <div>
+      <h2 id="fit-h">Parts that don't fit never reach the counter</h2>
+      <p>Most people buying their first custom PC can't tell which board fits which processor. The builder checks every choice against the rest: socket, memory, graphics, cabinet size, card length, power and cooling. If something clashes, it says why in plain words and blocks the order.</p>
+      <p>Here are two of those checks, running on the sample's parts list. Try to break it.</p>
+    </div>
+    <div class="fit">
+      <label for="fit-cpu">Processor</label><select id="fit-cpu"></select>
+      <label for="fit-board">Motherboard</label><select id="fit-board"></select>
+      <label for="fit-ram">Memory</label><select id="fit-ram"></select>
+      <div class="fit-out" role="status" aria-live="polite"><p>Turn on JavaScript to run the check here, or open the PC builder above.</p></div>
+      <button type="button" class="btn" id="fit-fix" hidden>Fix it for me</button>
+    </div>
+  </section>
+
+  <section class="case-row flip" aria-labelledby="wa-h">
+    <div>
+      <h2 id="wa-h">Orders arrive on WhatsApp already complete</h2>
+      <p>The first message has everything in it: each part and price, the add-ons, the total and the compatibility result. Staff can confirm the order instead of asking for the details one by one.</p>
+      <p>Assembly, extended warranty, Windows and doorstep setup are pre-selected, and the customer can untick any of them.</p>
+    </div>
+    <figure>
+      <div class="chat">
+        <p><b>PC build from the Oasis website</b><br>Use: 1440p gaming</p>
+        <p>1. Processor: AMD Ryzen 7 9800X3D (₹46,999)<br>2. Motherboard: ASUS TUF Gaming B650-Plus WiFi (₹19,999)<br>3. Memory: Kingston Fury Beast 32 GB (₹11,999)<br>4. Graphics card: MSI RTX 5070 12 GB (₹58,999)<br><span class="chat-more">and 4 more parts</span></p>
+        <p>Parts: ₹1,82,992<br>Add-ons: ₹15,296<br><b>Total: ₹1,98,288</b></p>
+        <p>Compatibility: all checks passed</p>
+      </div>
+      <figcaption>The message for the 1440p gaming build, shortened. Prices are illustrative.</figcaption>
+    </figure>
+  </section>
+
+  <section class="case-row" aria-labelledby="staff-h">
+    <div>
+      <h2 id="staff-h">Staff change prices without calling a developer</h2>
+      <p>Staff export a file from their billing software, drop it on this page, check the changes and apply them. Mistakes show in red with the row number.</p>
+      <p>In the sample, changes stay in the browser that made them. A launched store would save them for every customer.</p>
+    </div>
+    <figure class="finder"><img src="/img/oasis-admin.webp" width="1200" height="750" loading="lazy" alt="Update prices and stock page with a file upload box, an editable product table and a six-step guide for staff"></figure>
+  </section>
+
+  <section class="case-row flip" aria-labelledby="phone-h">
+    <div>
+      <h2 id="phone-h">Built for the phone in the customer's hand</h2>
+      <p>The pages are prepared in advance, so there is little to wait for on a mobile connection. When I checked the live sample in December 2026, Google's Lighthouse scored its mobile speed 94 on the home page and 100 on the PC builder.</p>
+      <p>A Tamil switch is built in too.</p>
+    </div>
+    <div class="phones">
+      <img src="/img/oasis-phone.webp" width="625" height="1350" loading="lazy" alt="The store's home page on a phone, showing the category grid">
+      <img src="/img/oasis-checks.webp" width="577" height="822" loading="lazy" alt="The PC builder's compatibility list on a phone, with every check passed and a power meter">
+    </div>
+  </section>
+
+  <section class="case-next" aria-labelledby="next-h">
+    <h2 id="next-h">What's sample, and what launch needs</h2>
+    <div class="case-cols">
+      <div><h3>In the sample today</h3><p>63 products with a page each, the PC builder, cart, search, compare, repair tracking and GST quote requests. Prices, stock and repair tickets are examples, and the product pictures are drawings.</p></div>
+      <div><h3>To go live</h3><p>The shop's real prices, stock and photos, a payment provider, a staff login, and the shop's own domain.</p></div>
+    </div>
+    <p class="connect-big">Want one like it?</p>
+    <p class="cta-row"><a class="btn btn-main" href="/#connect">Write to me</a> <a class="btn" href="/#work">See my other work</a></p>
+  </section>
+</main>
+
+<footer class="foot mono">
+  <span>© 2026 Guru Prasath N</span>
+  <span class="dim">An independent sample, not commissioned by Oasis India IT Store.</span>
+  <a href="/">Back to portfolio</a>
+</footer>
+<script src="/oasis.js" defer></script>
+</body>
+</html>
