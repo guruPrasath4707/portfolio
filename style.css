@@ -76,7 +76,7 @@ sup { font-size: .8em; vertical-align: .35em; margin-left: 2px; }
 .hud a, .hud p { pointer-events: auto; }
 .hud-id { display: grid; text-decoration: none; }
 .hud-mid { display: grid; text-align: center; }
-.dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); margin-right: 8px; vertical-align: 1px; animation: blink 2.4s ease-in-out infinite; }
+.dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); margin-right: 8px; vertical-align: 1px; animation: blink 2.4s ease-in-out 2; } /* never infinite: each frame redraws the blended header and all beneath it */
 @keyframes blink { 50% { opacity: .25; } }
 .hud-nav { justify-self: end; display: grid; justify-items: end; }
 .hud-nav a { text-decoration: none; padding: 1px 0; }
@@ -95,7 +95,7 @@ sup { font-size: .8em; vertical-align: .35em; margin-left: 2px; }
 .hero-lede { font-size: clamp(18px, 1.6vw, 22px); line-height: 1.4; }
 .hero-scroll { position: absolute; z-index: 3; right: var(--pad); bottom: 120px; display: grid; justify-items: center; color: var(--accent); text-decoration: none; }
 .hero-scroll .hand { font-size: 24px; transform: rotate(-4deg); }
-.hero-scroll svg { width: 30px; height: 50px; animation: nudge 2s ease-in-out infinite; }
+.hero-scroll svg { width: 30px; height: 50px; animation: nudge 2s ease-in-out 2; }
 @keyframes nudge { 50% { transform: translateY(6px); } }
 
 /* ---------- Work ---------- */
