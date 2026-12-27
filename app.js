@@ -1,5 +1,4 @@
 (() => {
-  const root = document.documentElement;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#/_";
 
@@ -37,25 +36,6 @@
     document.getElementById("ml-topic").value = client.topic;
   }
 
-  /* Preloader: 000 → 100, once per session */
-  if (root.classList.contains("is-loading")) {
-    const loader = document.querySelector(".loader");
-    const count = loader.querySelector(".loader-count");
-    scramble(loader.querySelector(".loader-name"), "GURU PRASATH N", 600);
-    const t0 = performance.now(), D = 700;
-    const step = (now) => {
-      const p = Math.min(1, (now - t0) / D);
-      count.textContent = String(Math.round(p * 100)).padStart(3, "0") + " / 100";
-      if (p < 1) requestAnimationFrame(step);
-      else {
-        loader.classList.add("done");
-        root.classList.remove("is-loading");
-        try { sessionStorage.setItem("gp-loaded", "1"); } catch (e) {}
-      }
-    };
-    requestAnimationFrame(step);
-  }
-
   /* Live clock in Indian Standard Time */
   const clock = document.querySelector(".clock");
   const fmt = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false });
@@ -73,9 +53,9 @@
   }, { rootMargin: "-45% 0px -50% 0px" });
   sections.forEach((s) => s && io.observe(s));
 
-  /* From the profile down, the corner labels sit on a solid bar so headings don't run through them */
-  const hud = document.querySelector(".hud"), profile = document.getElementById("profile");
-  const solid = () => hud.classList.toggle("hud-solid", profile.getBoundingClientRect().top < 90);
+  /* Once the page moves, the corner labels sit on a solid bar so nothing runs through them */
+  const hud = document.querySelector(".hud");
+  const solid = () => hud.classList.toggle("hud-solid", scrollY > 24);
   addEventListener("scroll", solid, { passive: true });
   solid();
 

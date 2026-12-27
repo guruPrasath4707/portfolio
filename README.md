@@ -12,7 +12,7 @@ Personal portfolio of **Guru Prasath N**, freelance web developer and CSE (AI & 
 - **Connect:** a fill-in-the-blanks form, email, GitHub and live project links. The form has no server: it opens the visitor's email app with the message written out, with Gmail and copy as fallbacks.
 - **Oasis case study (`/oasis`):** how the sample store works, with a live check that spots a processor, motherboard and memory that don't fit together.
 - **Personal links:** `/?for=oasis` greets that client and fills in their details on the form. Add more in `CLIENTS` in `app.js`.
-- **Small details:** a 0–100 loader (once per session), a live IST clock, scramble-on-hover labels, and a wobble filter that gives the line icons a hand-drawn feel.
+- **Small details:** a live IST clock, scramble-on-hover labels, and a wobble filter that gives the line icons a hand-drawn feel.
 
 Projects shown:
 - Oasis IT Store sample (live)
