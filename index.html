@@ -28,7 +28,6 @@
   <link rel="stylesheet" href="/style.css">
   <script>
     document.documentElement.classList.add("js");
-    try { if (!sessionStorage.getItem("gp-loaded") && !matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("is-loading"); } catch (e) {}
   </script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Person","name":"Guru Prasath N","jobTitle":"Freelance web developer","image":"https://guru-prasath-n.vercel.app/img/me-portrait-960.webp","email":"mailto:gurunagarajan2007@gmail.com","sameAs":["https://github.com/guruPrasath4707"],"knowsAbout":["React","Next.js","TypeScript","Node.js","Express","FastAPI","MongoDB","Firebase"]}
@@ -37,13 +36,6 @@
 <body>
 <a class="skip" href="#work">Skip to work</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="wobble"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter></svg>
-
-<!-- Preloader: only on the first visit of a session, never without JavaScript -->
-<div class="loader" aria-hidden="true">
-  <div class="loader-frame"><span></span><span></span><span></span><span></span></div>
-  <p class="loader-count mono">000 / 100</p>
-  <p class="loader-name mono" data-scramble="GURU PRASATH N">GURU PRASATH N</p>
-</div>
 
 <!-- Fixed corner labels -->
 <header class="hud">
@@ -232,7 +224,7 @@
       </div>
     </div>
 
-    <h3 class="sub-label mono">How I work with a business</h3>
+    <h3 class="sub-label">How I work with a business</h3>
     <ol class="steps">
       <li>
         <svg class="fh" viewBox="0 0 64 64" aria-hidden="true"><circle cx="27" cy="27" r="16.5"/><path d="M39.2 39.6 55.5 55.8"/><path d="M19.6 26.6c.4-4.6 3.2-7.4 7.6-7.8"/></svg>
@@ -252,7 +244,7 @@
       </li>
     </ol>
 
-    <h3 class="sub-label mono">Tools I build with</h3>
+    <h3 class="sub-label">Tools I build with</h3>
     <ul class="tools">
       <li>React</li><li>Next.js</li><li>TypeScript</li><li>Tailwind CSS</li><li>Vite</li><li>Node.js</li><li>Express</li><li>Python</li><li>FastAPI</li><li>MongoDB</li><li>SQLAlchemy</li><li>Firebase</li><li>Leaflet</li><li>Vercel</li><li>SEO &amp; structured data</li><li>Accessibility</li>
     </ul>
@@ -272,7 +264,7 @@
             ideally <span class="ml-keep"><label class="sr-only" for="ml-when">When</label><select id="ml-when" name="when"><option>as soon as possible</option><option>this month</option><option>next month</option><option>whenever suits you</option></select>.</span><br>
             You can reach me at <span class="ml-keep"><label class="sr-only" for="ml-email">Your email</label><input id="ml-email" name="email" type="email" placeholder="your email" autocomplete="email" required>.</span>
           </p>
-          <button type="submit" class="send"><span aria-hidden="true">↳</span> Send</button>
+          <button type="submit" class="btn btn-main send">Send</button>
           <p class="madlib-status" role="status" aria-live="polite"></p>
           <p class="madlib-alt" hidden>Nothing opened? <a class="alt-gmail" href="https://mail.google.com/mail/" target="_blank" rel="noopener">Open it in Gmail</a> or <button type="button" class="alt-copy">copy the message</button></p>
         </form>
