@@ -353,3 +353,24 @@ main { overflow-x: clip; }
   .hero-name { font-size: 14.6vw; }
   .hero-photo { width: min(58vw, 300px); margin-top: 0; }
 }
+
+/* Contact form: keep each field together with the comma or full stop after it */
+.ml-keep { white-space: nowrap; }
+
+/* Phones and tablets: nav links in a row, each a 44px tap target, so the bar stays no taller than before */
+@media (max-width: 999px) {
+  .hud, .hud.hud-solid { align-items: center; padding-block: 4px; }
+  .hud-nav { display: flex; }
+  .hud-nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 13px 8px; background-clip: content-box; }
+  .hud-nav a:last-child { padding-right: 0; }
+  /* Highlight only the text, not the whole tap area */
+  .hud .hud-nav a:hover, .hud .hud-nav a.is-current,
+  .hud.hud-solid .hud-nav a:hover, .hud.hud-solid .hud-nav a.is-current { background-clip: content-box; }
+}
+@media (max-width: 640px) {
+  /* Name on the first row, links on a second row under it */
+  .hud, .hud.hud-solid { row-gap: 0; padding-top: 10px; padding-bottom: 0; }
+  .hud-nav { grid-column: 1 / -1; }
+  /* Section titles land below the bar after a nav jump */
+  .work, .profile, .connect { scroll-margin-top: 36px; }
+}
