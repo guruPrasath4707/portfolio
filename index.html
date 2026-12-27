@@ -267,10 +267,10 @@
         <form class="madlib" method="post" aria-label="Write to Guru">
           <p>Hi Guru,<br>
             I'm <label class="sr-only" for="ml-name">Your name</label><input id="ml-name" name="name" placeholder="your name" autocomplete="name" required>
-            from <label class="sr-only" for="ml-co">Company</label><input id="ml-co" name="company" placeholder="company" autocomplete="organization">.<br>
-            I'd like to talk about <label class="sr-only" for="ml-topic">Topic</label><select id="ml-topic" name="topic"><option>a new website</option><option>an online store</option><option>a web app</option><option>fixing my current site</option><option>something else</option></select>,<br>
-            ideally <label class="sr-only" for="ml-when">When</label><select id="ml-when" name="when"><option>as soon as possible</option><option>this month</option><option>next month</option><option>whenever suits you</option></select>.<br>
-            You can reach me at <label class="sr-only" for="ml-email">Your email</label><input id="ml-email" name="email" type="email" placeholder="your email" autocomplete="email" required>.
+            from <span class="ml-keep"><label class="sr-only" for="ml-co">Company</label><input id="ml-co" name="company" placeholder="company" autocomplete="organization">.</span><br>
+            I'd like to talk about <span class="ml-keep"><label class="sr-only" for="ml-topic">Topic</label><select id="ml-topic" name="topic"><option>a new website</option><option>an online store</option><option>a web app</option><option>fixing my current site</option><option>something else</option></select>,</span><br>
+            ideally <span class="ml-keep"><label class="sr-only" for="ml-when">When</label><select id="ml-when" name="when"><option>as soon as possible</option><option>this month</option><option>next month</option><option>whenever suits you</option></select>.</span><br>
+            You can reach me at <span class="ml-keep"><label class="sr-only" for="ml-email">Your email</label><input id="ml-email" name="email" type="email" placeholder="your email" autocomplete="email" required>.</span>
           </p>
           <button type="submit" class="send"><span aria-hidden="true">↳</span> Send</button>
           <p class="madlib-status" role="status" aria-live="polite"></p>
