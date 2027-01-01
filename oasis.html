@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>How I built the Oasis IT Store sample · Guru Prasath N</title>
+  <title>How I built the Oasis IT Store sample, Guru Prasath N</title>
   <meta name="description" content="A working sample store for a Chennai computer shop: a PC builder that catches parts that don't fit, orders that reach WhatsApp complete, and prices staff can update themselves.">
   <link rel="canonical" href="https://guru-prasath-n.vercel.app/oasis">
   <meta property="og:title" content="How I built the Oasis IT Store sample">
@@ -12,31 +12,22 @@
   <meta property="og:url" content="https://guru-prasath-n.vercel.app/oasis">
   <meta property="og:type" content="article">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#070b12">
+  <meta name="theme-color" content="#f6f9f8">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
-  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
-  <!-- Fonts load without holding up the page -->
-  <!-- Two requests on purpose: asked for together, Fontshare returned the wrong families -->
-  <link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-  <noscript><link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&display=swap" rel="stylesheet"><link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
+  <link rel="preload" href="/fonts/besley.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/cabin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/style.css">
+  <script>
+    document.documentElement.classList.add("js");
+    try { if (localStorage.theme === "night") document.documentElement.dataset.theme = "night"; } catch (e) {}
+  </script>
 </head>
-<body class="case">
+<body>
 <a class="skip" href="#case-h">Skip to content</a>
-<header class="hud hud-solid">
-  <a href="/" class="hud-id">
-    <span class="mono">Guru Prasath N</span>
-    <span class="mono dim">Freelance web developer</span>
-  </a>
-  <nav class="hud-nav" aria-label="Site">
-    <a href="/#work" class="mono">All work</a>
-    <a href="/#connect" class="mono">Connect</a>
-  </nav>
+<div class="scale" aria-hidden="true"></div>
+<header class="top">
+  <a class="home" href="/">Guru Prasath N</a>
+  <nav aria-label="Main"><a href="/work">Work</a><a href="/about">About</a><a href="/contact">Contact</a><button class="night" type="button" aria-pressed="false"><i aria-hidden="true"></i><span>Night</span></button></nav>
 </header>
 
 <main>
@@ -49,7 +40,7 @@
         <p class="cta-row"><a class="btn btn-main" href="https://oasis-it-store-sample.vercel.app" target="_blank" rel="noopener">Open the store</a> <a class="btn" href="https://oasis-it-store-sample.vercel.app/build" target="_blank" rel="noopener">Open the PC builder</a></p>
       </div>
     </div>
-    <figure class="finder case-shot">
+    <figure class="finder">
       <img src="/img/work-oasis-1280.webp" srcset="/img/work-oasis-720.webp 720w, /img/work-oasis-1280.webp 1280w" sizes="94vw" width="1280" height="800" fetchpriority="high" alt="Oasis IT Store sample home page: a grid of computer-part categories on green podiums">
     </figure>
   </section>
@@ -114,15 +105,16 @@
       <div><h3>To go live</h3><p>The shop's real prices, stock and photos, a payment provider, a staff login, and the shop's own domain.</p></div>
     </div>
     <p class="connect-big">Want one like it?</p>
-    <p class="cta-row"><a class="btn btn-main" href="/#connect">Write to me</a> <a class="btn" href="/#work">See my other work</a></p>
+    <p class="cta-row"><a class="btn btn-main" href="/contact">Write to me</a> <a class="btn" href="/work">See my other work</a></p>
   </section>
 </main>
 
-<footer class="foot mono">
-  <span>© 2026 Guru Prasath N</span>
-  <span class="dim">An independent sample, not commissioned by Oasis India IT Store.</span>
-  <a href="/">Back to portfolio</a>
+<footer class="foot">
+  <span>© 2027 Guru Prasath N</span>
+  <span>An independent sample, not commissioned by Oasis India IT Store.</span>
+  <a href="mailto:gurunagarajan2007@gmail.com">gurunagarajan2007@gmail.com</a>
 </footer>
+<script src="/app.js" defer></script>
 <script src="/oasis.js" defer></script>
 </body>
 </html>

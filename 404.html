@@ -3,26 +3,24 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Page not found · Guru Prasath N</title>
+  <title>Page not found, Guru Prasath N</title>
+  <meta name="description" content="This page does not exist.">
   <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f6f9f8">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
-  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
-  <!-- Fonts load without holding up the page -->
-  <!-- Two requests on purpose: asked for together, Fontshare returned the wrong families -->
-  <link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-  <noscript><link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&display=swap" rel="stylesheet"><link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
+  <link rel="preload" href="/fonts/besley.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/cabin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/style.css">
+  <script>
+    document.documentElement.classList.add("js");
+    try { if (localStorage.theme === "night") document.documentElement.dataset.theme = "night"; } catch (e) {}
+  </script>
 </head>
 <body>
 <main class="lost">
-  <h1 class="connect-big">Nothing here.</h1>
+  <div class="plate"><h1 class="connect-big">Off the chart</h1>
   <p>This page doesn't exist, or its address has changed.</p>
-  <p class="cta-row"><a class="btn btn-main" href="/">Go to the portfolio</a></p>
+  <p class="cta-row"><a class="btn btn-main" href="/">Go to the home page</a></p></div>
 </main>
 </body>
 </html>
