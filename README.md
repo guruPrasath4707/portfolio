@@ -12,7 +12,7 @@ The site is a sea chart. Plan and progress: `docs/superpowers/specs/2027-01-02-s
 - **Work (`/work`):** eight projects. Each name acts out what its project does (`letters.js`).
 - **About (`/about`):** a short bio, a four-step process and the tools I use.
 - **Contact (`/contact`):** a fill-in-the-blanks form. It has no server: it opens the visitor's email app with the message written out, with Gmail and copy as fallbacks.
-- **Oasis case study (`/oasis`):** how the sample store works, with a live check that spots parts that don't fit together.
+- **Case studies (`/nautical`, `/oasis`, `/innov8`, `/aicte`, `/skillradar`, `/pathlight`, `/anatomy`, `/moon`):** each has a cross-section from the screens down to the data, the hard parts, what it can't do yet, and something to try (`case.js`). The AICTE, NautiCal Blue, SkillRadar and Pathlight demos use the projects' own rules.
 - **Travel:** every page has a place on the chart, and a ship sails between them when you follow a link (`travel.js`). Routes come from `tools/make_routes.py`, which keeps them in deep water. Click to skip a trip.
 - **Personal links:** `/?for=oasis` greets that client and fills in their details on the form. Add more in `CLIENTS` in `app.js`.
 - **Night mode:** red on dark, like a ship's bridge.

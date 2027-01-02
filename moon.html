@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chandrayaan-2 image registration, a case study, Guru Prasath N</title>
+  <meta name="description" content="How to find the same spot in two photos of the Moon taken under different sunlight, and how to know when the answer is right.">
+  <link rel="canonical" href="https://guru-prasath-n.vercel.app/moon">
+  <meta property="og:title" content="Chandrayaan-2 image registration, a case study">
+  <meta property="og:description" content="How to find the same spot in two photos of the Moon taken under different sunlight, and how to know when the answer is right.">
+  <meta property="og:image" content="https://guru-prasath-n.vercel.app/img/og.jpg">
+  <meta property="og:url" content="https://guru-prasath-n.vercel.app/moon">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f6f9f8">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/besley.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/cabin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <script>
+    document.documentElement.classList.add("js");
+    try { if (localStorage.theme === "night") document.documentElement.dataset.theme = "night"; } catch (e) {}
+  </script>
+  <script src="/travel.js"></script>
+</head>
+<body>
+<a class="skip" href="#case-h">Skip to content</a>
+<div class="scale" aria-hidden="true"></div>
+<header class="top">
+  <a class="home" href="/">Guru Prasath N</a>
+  <nav aria-label="Main"><a href="/work">Work</a><a href="/about">About</a><a href="/contact">Contact</a><button class="night" type="button" aria-pressed="false"><i aria-hidden="true"></i><span>Night</span></button></nav>
+</header>
+<main>
+  <section class="case-hero" aria-labelledby="case-h">
+    <h1 id="case-h" data-fx="moon" class="long">Chandrayaan-2</h1>
+    <div class="case-intro"><p class="big">Two photos of the same place on the Moon can look like two different places.</p><div><p>The ground doesn’t change, but the Sun moves, and with it every shadow. To compare photos from Chandrayaan-2’s cameras you first have to line them up. This is my personal research project on how to do that.</p><p class="cta"><a class="btn" href="#try">Try it here</a></p></div></div>
+    <figure class="shot"><img src="/img/work-moon-720.webp" srcset="/img/work-moon-720.webp 720w, /img/work-moon-1280.webp 1280w" sizes="(max-width: 760px) 92vw, 94vw" width="1568" height="512" fetchpriority="high" alt="Three square pictures of cratered ground: lit from the right, lit from below, and a checkerboard of both where the craters line up"><figcaption>Left and middle: one piece of made-up Moon, lit from two directions. Right: my pipeline lined them up, and craters run straight across the tiles.</figcaption></figure>
+  </section>
+  <section class="case-row try" id="try" aria-labelledby="try-h">
+    <div><h2 id="try-h">Move the Sun</h2><p>Both pictures show the same made-up ground. The left one never changes. Move the Sun on the right.</p><p>A computer that compares light and dark is soon lost. So the pipeline looks at the shape of the ground instead: where edges run, whichever side is lit.</p></div>
+    <div><div class="fit" data-demo="moon">
+        <div class="moons"><canvas width="168" height="168" role="img" aria-label="Ground lit from the east"></canvas><canvas width="168" height="168" role="img" aria-label="The same ground, lit from where you put the Sun"></canvas></div>
+        <label for="d-sun">Sun turned by <output for="d-sun"></output></label><input type="range" id="d-sun" min="0" max="180" value="0">
+        <p class="say" role="status"></p>
+      </div><noscript><p class="note">This part needs JavaScript.</p></noscript></div>
+  </section>
+
+  <section class="band under-water" aria-labelledby="dive-h">
+    <h2 id="dive-h">Below the surface</h2>
+    <p class="intro">It is a command-line tool: two images in, one precise answer out, or an honest “no match”.</p>
+    <div class="dive">
+      <div class="sea-cut">
+        <div class="depth surface"><p class="mark"><b>At the surface</b> What people see</p><div class="node" data-node="cmd"><h3>The command</h3><p>Give it a reference photo and a second one. Python.</p></div><div class="node" data-node="see"><h3>Check images</h3><p>A checkerboard of both, to judge by eye.</p></div></div>
+        <div class="depth middle"><p class="mark"><b>Midwater</b> Where the rules live</p><div class="node" data-node="rough"><h3>Rough fit</h3><p>Finds the turn, the scale and the shift.</p></div><div class="node" data-node="fine"><h3>Fine fit</h3><p>Matches small windows by their shape and throws out bad ones.</p></div></div>
+        <div class="depth bed"><p class="mark"><b>On the seabed</b> What is kept</p><div class="node" data-node="img"><h3>Images and labels</h3><p>Mission files stay on disk and are never changed.</p></div><div class="node" data-node="truth"><h3>A made-up Moon</h3><p>Ground where the right answer is known exactly.</p></div></div>
+      </div>
+      <div class="trip"><button class="btn btn-main" type="button">Follow one request</button><ol><li data-at="cmd">Two photos go in.</li><li data-at="img">Their labels are read: size, scale and where the Sun was.</li><li data-at="rough">The photos are turned and scaled until they roughly agree.</li><li data-at="fine">Hundreds of small windows are matched, and the odd ones out are dropped.</li><li data-at="truth">In tests, the answer is compared with the exact one.</li><li data-at="see">A checkerboard shows whether the craters really line up.</li></ol></div>
+    </div>
+  </section>
+  <section class="band" aria-labelledby="hard-h">
+    <h2 id="hard-h">The hard parts</h2>
+    <div class="hard"><div><h3>How do you mark your own homework?</h3><p>With real photos nobody knows the perfect answer. So I build the ground myself, light it twice and keep the truth. Then an error can be measured, not guessed.</p></div><div><h3>A confident wrong answer</h3><p>The worst result isn’t “no match”. It is a neat match in the wrong place. Each answer has to pass plausibility checks before it is reported.</p></div><div><h3>Shape, not shade</h3><p>When the Sun crosses over, bright slopes turn dark. The direction of an edge survives that. Its brightness doesn’t.</p></div></div>
+  </section>
+  <section class="band shore" aria-labelledby="limit-h">
+    <h2 id="limit-h">What it can’t do yet</h2>
+    <p>Everything so far is measured on made-up ground. Testing on real Chandrayaan-2 images comes next, and that is the test that counts.</p>
+    <p class="cta"><a class="btn btn-main" href="/nautical">Next: NautiCal Blue</a> <a class="btn" href="/contact">Write to me</a></p>
+  </section>
+</main>
+<footer class="foot">
+  <span>© 2027 Guru Prasath N</span>
+  <span>The chart is drawn by code and is not for navigation.</span>
+  <a href="mailto:gurunagarajan2007@gmail.com">gurunagarajan2007@gmail.com</a>
+</footer>
+<script src="/app.js" defer></script>
+<script src="/letters.js" defer></script>
+<script src="/case.js" defer></script>
+</body>
+</html>

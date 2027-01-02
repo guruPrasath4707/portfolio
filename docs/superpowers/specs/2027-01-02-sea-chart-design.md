@@ -33,7 +33,7 @@ Besley Black for names and headings, Cabin for everything else. Both are served 
 - [x] 2. Work page with letter effects
 - [x] 3. Waterline on Home
 - [x] 4. Course-plotting travel between pages
-- [ ] 5. Case studies with cross-sections and demos
+- [x] 5. Case studies with cross-sections and demos
 - [ ] 6. Ship's log and message in a bottle
 - [ ] 7. Speed, accessibility and search checks, then the domain
 

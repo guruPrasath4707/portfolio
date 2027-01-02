@@ -249,3 +249,75 @@ html:not(.js) .madlib { display: none; }
 .voyage.is-landing { pointer-events: none; animation: landfall .48s cubic-bezier(.5, 0, .3, 1) forwards; }
 @keyframes set-sail { from { opacity: 0; } }
 @keyframes landfall { to { opacity: 0; transform: scale(1.3); } }
+
+/* ---------- Case studies ---------- */
+.case-hero h1 { position: relative; }
+.case-hero h1.fx { color: transparent; }
+.case-hero h1 canvas { position: absolute; pointer-events: none; }
+.case-hero h1.long { font-size: clamp(36px, 9.6vw, 160px); white-space: nowrap; }
+.case-hero .cta { margin-top: 22px; }
+.try { scroll-margin-top: 0; }
+.try > * { min-width: 0; }
+.wide { padding: 0 var(--pad) clamp(40px, 5vw, 72px); }
+.band .intro { max-width: 36em; margin-top: 16px; font-size: 20px; color: var(--soft); }
+.fit fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.fit legend { font-weight: 700; padding: 0 0 6px; }
+.tick { display: flex; align-items: center; gap: 12px; min-height: 44px; cursor: pointer; }
+.tick + .tick { border-top: 1px solid var(--rule); }
+.tick span { margin-left: auto; font-weight: 700; }
+.tick input { width: 22px; height: 22px; margin: 0; accent-color: var(--magenta); flex: none; }
+.fit textarea { width: 100%; padding: 10px 12px; font: 500 18px/1.4 var(--text); color: var(--ink); background: var(--deep); border: 1.5px solid var(--rule); border-radius: 2px; resize: vertical; field-sizing: content; min-height: 3.6em; }
+.fit input[type="range"] { width: 100%; height: 44px; margin: 0; accent-color: var(--magenta); cursor: pointer; }
+.fit .say { min-height: 3.2em; font-weight: 600; font-size: 19px; line-height: 1.4; }
+.fit .note { color: var(--ink); font-size: 16px; }
+.gauge { display: flex; align-items: baseline; gap: 14px; margin-top: 8px; }
+.gauge output { font: 900 64px/1 var(--title); min-width: 2.2ch; }
+.marked mark { background: var(--magenta); color: var(--on-magenta); padding: 0 5px; border-radius: 2px; }
+.bars { position: relative; height: 46px; margin: 10px 0 4px; background: var(--deep); border: 1.5px solid var(--rule); display: flex; }
+.bars b { background: var(--ink); height: 100%; }
+.bars b.extra { background: var(--magenta); }
+.choices { display: grid; gap: 8px; margin: 10px 0; }
+.choices button { min-height: 52px; padding: 8px 16px; text-align: left; font-weight: 600; background: var(--deep); border: 1.5px solid var(--rule); border-radius: 2px; cursor: pointer; }
+.choices button:hover { background: var(--shallow); }
+.results li { padding: 9px 0; border-top: 1px solid var(--rule); }
+.results b { display: block; }
+.hunt { position: relative; height: 260px; background: var(--deep); border: 1.5px solid var(--rule); overflow: hidden; }
+.hunt button { position: absolute; width: 52px; height: 52px; padding: 8px; border: 0; background: none; cursor: crosshair; color: var(--magenta); }
+.hunt svg { width: 100%; height: 100%; display: block; }
+.pair { position: relative; background: #fff; border: 1.5px solid var(--rule); overflow: hidden; }
+.pair img { width: 100%; }
+.pair .over { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--cut, 58%)) 0 0); background: #fff; }
+.pair i { position: absolute; top: 0; bottom: 0; left: var(--cut, 58%); width: 3px; margin-left: -1.5px; background: var(--magenta); pointer-events: none; }
+.pair i::after { content: ""; position: absolute; left: 50%; top: 50%; width: 40px; height: 40px; margin: -20px; border-radius: 50%; background: var(--magenta); border: 3px solid #fff; }
+.fit .pair input[type="range"] { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+.pair:focus-within { outline: 3px solid var(--magenta); outline-offset: 3px; }
+.moons { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.moons canvas { width: 100%; height: auto; border: 1.5px solid var(--rule); background: #777; }
+
+/* The cross-section: screens at the surface, rules in the middle, data on the seabed */
+.under-water { border-top: 2px solid var(--rule); }
+.dive { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 64px); margin-top: clamp(28px, 4vw, 48px); align-items: start; }
+.sea-cut { position: relative; border: 1.5px solid var(--rule); }
+.depth { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; padding: 18px clamp(16px, 2vw, 28px) 30px; }
+.depth .mark { grid-column: 1 / -1; justify-self: start; position: relative; z-index: 2; background: inherit; padding-right: 8px; font-style: italic; font-weight: 500; }
+.depth .mark b { font-weight: 500; text-decoration: underline; text-underline-offset: 4px; margin-right: 8px; }
+.depth.surface { background: var(--deep); }
+.depth.middle { background: var(--shallow2); border-top: 3px solid var(--ink); }
+.depth.bed { background: var(--shallow); border-bottom: 26px solid var(--land); }
+.depth.bed::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 9px; background: var(--tidal); border-top: 2px solid var(--ink); }
+.node { padding: 14px 16px; background: var(--deep); border: 1.5px solid var(--rule); position: relative; z-index: 2; transition: box-shadow .25s, border-color .25s; }
+.node h3 { font-size: 20px; }
+.node p { margin-top: 3px; font-size: 16.5px; line-height: 1.45; color: var(--soft); }
+.node.is-on { border-color: var(--magenta); box-shadow: 0 0 0 3px var(--magenta); }
+.sea-cut > svg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+.sea-cut > svg path { fill: none; stroke: var(--magenta); stroke-width: 3; stroke-dasharray: 11 7; }
+.trip ol { margin-top: 20px; counter-reset: s; display: grid; gap: 4px; }
+.trip li { counter-increment: s; position: relative; padding: 8px 10px 8px 46px; }
+.trip li::before { content: counter(s); position: absolute; left: 8px; top: 8px; width: 27px; height: 27px; display: grid; place-items: center; border-radius: 50%; border: 2px solid var(--magenta); color: var(--magenta); font-weight: 700; font-size: 16px; line-height: 1; }
+.trip li.is-on { background: var(--land); }
+.trip li.is-on::before { background: var(--magenta); color: var(--on-magenta); }
+.hard { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 4vw, 60px); margin-top: clamp(24px, 4vw, 48px); }
+.hard p { margin-top: 8px; color: var(--soft); }
+@media (max-width: 999px) { .dive { grid-template-columns: minmax(0, 1fr); } .hard { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 480px) { .depth { gap: 10px; padding-inline: 12px; } .node { padding: 10px 11px; } .node h3 { font-size: 18px; } .node p { font-size: 16px; } .gauge output { font-size: 54px; } }
+html:not(.js) .fit[data-demo], html:not(.js) .trip .btn { display: none; }

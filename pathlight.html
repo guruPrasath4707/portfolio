@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pathlight, a case study, Guru Prasath N</title>
+  <meta name="description" content="How Pathlight helps students explore careers by showing clear reasons instead of a prediction.">
+  <link rel="canonical" href="https://guru-prasath-n.vercel.app/pathlight">
+  <meta property="og:title" content="Pathlight, a case study">
+  <meta property="og:description" content="How Pathlight helps students explore careers by showing clear reasons instead of a prediction.">
+  <meta property="og:image" content="https://guru-prasath-n.vercel.app/img/og.jpg">
+  <meta property="og:url" content="https://guru-prasath-n.vercel.app/pathlight">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f6f9f8">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/besley.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/cabin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <script>
+    document.documentElement.classList.add("js");
+    try { if (localStorage.theme === "night") document.documentElement.dataset.theme = "night"; } catch (e) {}
+  </script>
+  <script src="/travel.js"></script>
+</head>
+<body>
+<a class="skip" href="#case-h">Skip to content</a>
+<div class="scale" aria-hidden="true"></div>
+<header class="top">
+  <a class="home" href="/">Guru Prasath N</a>
+  <nav aria-label="Main"><a href="/work">Work</a><a href="/about">About</a><a href="/contact">Contact</a><button class="night" type="button" aria-pressed="false"><i aria-hidden="true"></i><span>Night</span></button></nav>
+</header>
+<main>
+  <section class="case-hero" aria-labelledby="case-h">
+    <h1 id="case-h" data-fx="pathlight">Pathlight</h1>
+    <div class="case-intro"><p class="big">Most career quizzes give you a percentage. This one gives you reasons.</p><div><p>Pathlight helps students look at careers through what they enjoy. It compares interests with a small catalogue and shows exactly which ones overlap. It never claims to predict a future.</p><p class="cta"><a class="btn btn-main" href="https://github.com/guruPrasath4707/pathlight" target="_blank" rel="noopener">View the code</a> <a class="btn" href="#try">Try it here</a></p></div></div>
+    <figure class="shot"><img src="/img/work-pathlight-720.webp" srcset="/img/work-pathlight-720.webp 720w, /img/work-pathlight-1280.webp 1280w" sizes="(max-width: 760px) 92vw, 94vw" width="1220" height="620" fetchpriority="high" alt="Pathlight landing page: Explore career paths with clear reasons, beside an example of overlapping interests"></figure>
+  </section>
+  <section class="case-row try" id="try" aria-labelledby="try-h">
+    <div><h2 id="try-h">Four of the eight questions</h2><p>These come from the real check-in. Each answer adds one point to one interest. That is the whole method.</p><p>No answer is better than another, and you can change your mind next week.</p></div>
+    <div><div class="fit" data-demo="pathlight"><p class="count"></p><h3 tabindex="-1"></h3><div class="choices"></div><p class="say" role="status"></p></div><noscript><p class="note">This part needs JavaScript.</p></noscript></div>
+  </section>
+
+  <section class="band under-water" aria-labelledby="dive-h">
+    <h2 id="dive-h">Below the surface</h2>
+    <p class="intro">There is no server of my own here. Sign-in and storage are rented, and the matching runs in the student’s browser.</p>
+    <div class="dive">
+      <div class="sea-cut">
+        <div class="depth surface"><p class="mark"><b>At the surface</b> What people see</p><div class="node" data-node="explore"><h3>Career explorer</h3><p>Twelve careers to search and compare. React.</p></div><div class="node" data-node="check"><h3>Interest check-in</h3><p>Eight questions, no wrong answers.</p></div></div>
+        <div class="depth middle"><p class="mark"><b>Midwater</b> Where the rules live</p><div class="node" data-node="auth"><h3>Sign-in</h3><p>Firebase keeps the passwords, so the app never sees them stored.</p></div><div class="node" data-node="match"><h3>Matching</h3><p>Counts interests and compares tags, in the browser.</p></div></div>
+        <div class="depth bed"><p class="mark"><b>On the seabed</b> What is kept</p><div class="node" data-node="profile"><h3>Profiles</h3><p>Interests, saved careers and progress. Firestore.</p></div><div class="node" data-node="cat"><h3>The catalogue</h3><p>Careers and their tags, shipped with the app.</p></div></div>
+      </div>
+      <div class="trip"><button class="btn btn-main" type="button">Follow one request</button><ol><li data-at="auth">A student signs in.</li><li data-at="check">They answer eight questions about what they enjoy.</li><li data-at="match">Each answer adds one point to one interest.</li><li data-at="profile">The result is saved to their own profile.</li><li data-at="cat">Their interests are compared with the tags on each career.</li><li data-at="explore">Careers appear with the matching interests named.</li></ol></div>
+    </div>
+  </section>
+  <section class="band" aria-labelledby="hard-h">
+    <h2 id="hard-h">The hard parts</h2>
+    <div class="hard"><div><h3>Saying less</h3><p>It would be easy to print “87% match”. Nothing behind such a number would be true, so the app names the shared interests and stops there.</p></div><div><h3>Showing what isn’t ready</h3><p>The landing page lists what works today and what doesn’t. Unfinished parts say so instead of pretending.</p></div><div><h3>Works before it is set up</h3><p>Without its Firebase keys, the public pages still open and sign-in explains what is missing.</p></div></div>
+  </section>
+  <section class="band shore" aria-labelledby="limit-h">
+    <h2 id="limit-h">What it can’t do yet</h2>
+    <p>It is an evolving prototype. The AI mentor, scholarships and opportunities pages are unfinished, and the salary ranges in the catalogue are placeholders.</p>
+    <p class="cta"><a class="btn btn-main" href="/anatomy">Next: AnatomyVerse</a> <a class="btn" href="/contact">Write to me</a></p>
+  </section>
+</main>
+<footer class="foot">
+  <span>© 2027 Guru Prasath N</span>
+  <span>The chart is drawn by code and is not for navigation.</span>
+  <a href="mailto:gurunagarajan2007@gmail.com">gurunagarajan2007@gmail.com</a>
+</footer>
+<script src="/app.js" defer></script>
+<script src="/letters.js" defer></script>
+<script src="/case.js" defer></script>
+</body>
+</html>

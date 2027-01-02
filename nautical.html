@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NautiCal Blue, a case study, Guru Prasath N</title>
+  <meta name="description" content="How NautiCal Blue scores the sea one square at a time to find places worth restoring, and why it keeps suitability and confidence apart.">
+  <link rel="canonical" href="https://guru-prasath-n.vercel.app/nautical">
+  <meta property="og:title" content="NautiCal Blue, a case study">
+  <meta property="og:description" content="How NautiCal Blue scores the sea one square at a time to find places worth restoring, and why it keeps suitability and confidence apart.">
+  <meta property="og:image" content="https://guru-prasath-n.vercel.app/img/og.jpg">
+  <meta property="og:url" content="https://guru-prasath-n.vercel.app/nautical">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f6f9f8">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/besley.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/cabin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <script>
+    document.documentElement.classList.add("js");
+    try { if (localStorage.theme === "night") document.documentElement.dataset.theme = "night"; } catch (e) {}
+  </script>
+  <script src="/travel.js"></script>
+</head>
+<body>
+<a class="skip" href="#case-h">Skip to content</a>
+<div class="scale" aria-hidden="true"></div>
+<header class="top">
+  <a class="home" href="/">Guru Prasath N</a>
+  <nav aria-label="Main"><a href="/work">Work</a><a href="/about">About</a><a href="/contact">Contact</a><button class="night" type="button" aria-pressed="false"><i aria-hidden="true"></i><span>Night</span></button></nav>
+</header>
+<main>
+  <section class="case-hero" aria-labelledby="case-h">
+    <h1 id="case-h" data-fx="nautical">NautiCal Blue</h1>
+    <div class="case-intro"><p class="big">Restoring a reef takes years. Choosing the wrong spot takes one meeting.</p><div><p>The ocean data that could help is public, but it is scattered across half a dozen scientific services. NautiCal Blue pulls it together, scores the sea one square at a time and shows its working.</p><p class="cta"><a class="btn btn-main" href="https://nautical-blue.vercel.app" target="_blank" rel="noopener">Open NautiCal Blue</a> <a class="btn" href="#try">Try it here</a></p></div></div>
+    <figure class="shot"><img src="/img/work-nautical-720.webp" srcset="/img/work-nautical-720.webp 720w, /img/work-nautical-1280.webp 1280w" sizes="(max-width: 760px) 92vw, 94vw" width="1600" height="900" fetchpriority="high" alt="NautiCal Blue results: 578 squares scored in the Gulf of Mannar and six ranked sites on a map"><figcaption>Map data © OpenStreetMap contributors.</figcaption></figure>
+  </section>
+  <section class="case-row try" id="try" aria-labelledby="try-h">
+    <div><h2 id="try-h">What if we didn’t know?</h2><p>These are the real scores behind the best coral site in one Gulf of Mannar run. Real surveys have gaps, so switch a measurement off and see what happens.</p><p>A missing value is never filled in with a guess. The other measurements share its weight, and the score tells you how much it depended on what you removed.</p></div>
+    <div><div class="fit" data-demo="nautical">
+        <fieldset><legend>What we know about this square of sea</legend></fieldset>
+        <div class="gauge"><output></output><p>Suitability out of 100</p></div>
+        <p class="say" role="status"></p>
+      </div><noscript><p class="note">This part needs JavaScript.</p></noscript></div>
+  </section>
+
+  <section class="band under-water" aria-labelledby="dive-h">
+    <h2 id="dive-h">Below the surface</h2>
+    <p class="intro">One screening of the Gulf of Mannar covers 3,296 square kilometres. This is what happens between drawing the area and getting six sites back.</p>
+    <div class="dive">
+      <div class="sea-cut">
+        <div class="depth surface"><p class="mark"><b>At the surface</b> What people see</p><div class="node" data-node="map"><h3>The map</h3><p>Draw an area and choose what you are restoring. React and MapLibre.</p></div><div class="node" data-node="report"><h3>The shortlist</h3><p>Ranked sites, reasons, and a report you can export.</p></div></div>
+        <div class="depth middle"><p class="mark"><b>Midwater</b> Where the rules live</p><div class="node" data-node="api"><h3>The API</h3><p>Starts the run and streams its progress. FastAPI.</p></div><div class="node" data-node="score"><h3>The scorer</h3><p>Drops land and wrong depths, then scores what is left.</p></div></div>
+        <div class="depth bed"><p class="mark"><b>On the seabed</b> What is kept</p><div class="node" data-node="store"><h3>Stored copies</h3><p>A cache, and snapshots for demos without internet.</p></div><div class="node" data-node="ocean"><h3>Public ocean data</h3><p>Species, heat stress, water and depth from services such as OBIS, GBIF and NOAA.</p></div></div>
+      </div>
+      <div class="trip"><button class="btn btn-main" type="button">Follow one request</button><ol><li data-at="map">You draw an area in the Gulf of Mannar and choose coral.</li><li data-at="api">The API cuts it into 1,036 squares and starts the run.</li><li data-at="ocean">It asks the public services for depth, heat, water and species.</li><li data-at="store">Answers are kept, so the next run doesn’t ask again.</li><li data-at="score">458 squares are ruled out. The other 578 are scored.</li><li data-at="report">Six sites come back, each with its evidence.</li></ol></div>
+    </div>
+  </section>
+  <section class="band" aria-labelledby="hard-h">
+    <h2 id="hard-h">The hard parts</h2>
+    <div class="hard"><div><h3>The best three are not the top three</h3><p>Neighbouring squares cover the same water. The app picks sites that add new ground: in this run one site covers 6.2% of the best habitat, two cover 17.2% and three cover 26.2%.</p></div><div><h3>Two numbers, never one</h3><p>Suitability asks if a place fits. Confidence asks how much evidence there is. Mixing them would make a guess look like a finding.</p></div><div><h3>One fish, five names</h3><p>Species records come from two databases that don’t always agree on names, so each name is checked against a third.</p></div></div>
+  </section>
+  <section class="band shore" aria-labelledby="limit-h">
+    <h2 id="limit-h">What it can’t do yet</h2>
+    <p>It screens, it doesn’t promise. The weights were chosen by judgement and haven’t been tested against real restoration results, and depth is known only to about a kilometre. A diver still has to go and look.</p>
+    <p class="cta"><a class="btn btn-main" href="/oasis">Next: Oasis IT Store</a> <a class="btn" href="/contact">Write to me</a></p>
+  </section>
+</main>
+<footer class="foot">
+  <span>© 2027 Guru Prasath N</span>
+  <span>The chart is drawn by code and is not for navigation.</span>
+  <a href="mailto:gurunagarajan2007@gmail.com">gurunagarajan2007@gmail.com</a>
+</footer>
+<script src="/app.js" defer></script>
+<script src="/letters.js" defer></script>
+<script src="/case.js" defer></script>
+</body>
+</html>

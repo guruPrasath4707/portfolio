@@ -2,21 +2,21 @@
    Runs in the head, so the arriving page is covered by the chart before anything else is drawn. */
 (() => {
   const NS = "http://www.w3.org/2000/svg";
-  const PLACES = { "/": ["Home", 430, 430], "/about": ["About", 880, 412], "/work": ["Work", 1300, 330], "/contact": ["Contact", 1130, 575], "/oasis": ["Oasis", 985, 905] };
-  /* Turning points between the places, worked out from the chart's depths by tools/make_routes.py */
-  const TURNS = {
-    "/ /about": [], "/ /work": [[1088, 424]], "/ /contact": [[1112, 440], [1152, 472], [1152, 528]], "/ /oasis": [],
-    "/about /work": [[1080, 424]], "/about /contact": [[1120, 440], [1152, 472], [1152, 528]], "/about /oasis": [[808, 608], [808, 680], [824, 704]],
-    "/work /contact": [], "/work /oasis": [[1016, 448], [840, 576], [808, 608], [808, 680], [824, 704]],
-    "/contact /oasis": [[1152, 504], [1152, 472], [1112, 440], [1008, 448], [840, 576], [808, 608], [808, 680], [824, 704]],
+  const PLACES = {
+    "/": ["Home", 430, 430], "/about": ["About", 880, 412], "/work": ["Work", 1300, 330], "/contact": ["Contact", 1130, 575], "/oasis": ["Oasis", 985, 905],
+    "/nautical": ["NautiCal Blue", 1060, 150], "/innov8": ["INNOV8", 700, 120], "/aicte": ["AICTE", 1180, 420], "/skillradar": ["SkillRadar", 1290, 490],
+    "/pathlight": ["Pathlight", 700, 890], "/anatomy": ["AnatomyVerse", 300, 820], "/moon": ["Chandrayaan-2", 180, 180],
   };
+  const MAIN = ["/", "/about", "/work", "/contact"]; // always shown; the projects appear only on their own trips
+  /* Turning points between the places, worked out from the chart's depths by tools/make_routes.py */
+  const TURNS = {"/ /work":[[1088,424]],"/ /contact":[[1112,440],[1136,456],[1152,472],[1152,528],[1128,568]],"/ /aicte":[[1168,424]],"/ /skillradar":[[1184,440]],"/about /work":[[1080,424]],"/about /contact":[[1120,440],[1152,472],[1152,528],[1128,568]],"/about /oasis":[[808,608],[808,680],[824,704]],"/about /nautical":[[936,272],[952,248]],"/about /aicte":[[1080,424]],"/about /skillradar":[[1224,456]],"/work /contact":[[1128,568]],"/work /oasis":[[1016,448],[1008,448],[840,576],[808,608],[808,680],[824,704]],"/work /innov8":[[1200,280]],"/work /pathlight":[[1016,448],[1008,448],[840,576],[808,608]],"/work /anatomy":[[1016,448],[1008,448]],"/work /moon":[[1200,280],[1048,232]],"/contact /oasis":[[1144,536],[1152,504],[1152,472],[1136,456],[1112,440],[1032,440],[1008,448],[840,576],[808,608],[808,680],[824,704]],"/contact /nautical":[[1144,536],[1224,352],[1224,296]],"/contact /innov8":[[1144,536],[1152,504],[1152,472],[1120,440],[984,424]],"/contact /aicte":[[1144,536]],"/contact /skillradar":[[1128,568],[1144,552]],"/contact /pathlight":[[1144,536],[1152,504],[1152,472],[1136,456],[1112,440],[1032,440],[1008,448],[840,576],[808,608]],"/contact /anatomy":[[1144,536],[1152,504],[1152,472],[1136,456],[1112,440],[1032,440],[1008,448]],"/contact /moon":[[1144,536],[1152,504],[1152,472],[1136,456],[1112,440],[576,360]],"/oasis /nautical":[[816,696],[808,672],[808,608],[936,272],[952,248]],"/oasis /innov8":[[816,696],[808,672]],"/oasis /aicte":[[816,696],[808,672],[808,608],[840,576],[1008,448]],"/oasis /skillradar":[[816,696],[808,672],[808,608],[840,576],[1008,448],[1056,440],[1208,448]],"/nautical /aicte":[[1224,296],[1224,352]],"/nautical /skillradar":[[1224,296]],"/nautical /pathlight":[[944,256],[928,288]],"/innov8 /aicte":[[984,424]],"/innov8 /skillradar":[[984,424],[1224,456]],"/aicte /pathlight":[[1008,448],[840,576],[808,608]],"/aicte /anatomy":[[920,464]],"/aicte /moon":[[880,424]],"/skillradar /pathlight":[[1104,440],[1040,440],[1008,448],[840,576],[808,608]],"/skillradar /anatomy":[[1104,440],[1040,440],[1008,448]],"/skillradar /moon":[[1104,440],[560,352]]};
   const clean = (p) => p.replace(/(index)?\.html$/, "").replace(/(.)\/$/, "$1");
   const here = clean(location.pathname);
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
   const make = (tag, set, parent) => { const e = document.createElementNS(NS, tag); for (const k in set) e.setAttribute(k, set[k]); parent.append(e); return e; };
 
   function course(from, to) {
-    const ahead = TURNS[from + " " + to], turns = ahead || [...TURNS[to + " " + from]].reverse();
+    const turns = TURNS[from + " " + to] || [...(TURNS[to + " " + from] || [])].reverse();
     const p = [PLACES[from].slice(1), ...turns, PLACES[to].slice(1)], mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
     let d = `M${p[0]}`;
     for (let i = 1; i < p.length - 1; i++) d += `L${mid(mid(p[i - 1], p[i]), p[i])}Q${p[i]} ${mid(p[i], mid(p[i], p[i + 1]))}`;
@@ -29,7 +29,7 @@
     box.className = "voyage"; box.setAttribute("aria-hidden", "true"); map.className = "map";
     const svg = make("svg", { viewBox: "0 0 1600 1000" }, map);
     const line = make("path", { class: "course" }, svg), whole = make("path", { d: c.d, fill: "none" }, svg);
-    for (const k in PLACES) { const [n, x, y] = PLACES[k], g = make("g", { class: k === to ? "place is-next" : "place", transform: `translate(${x} ${y})` }, svg); make("circle", { r: 9 }, g); make("text", { y: -20 }, g).textContent = n; }
+    for (const k in PLACES) { if (!MAIN.includes(k) && k !== from && k !== to) continue; const [n, x, y] = PLACES[k], g = make("g", { class: k === to ? "place is-next" : "place", transform: `translate(${x} ${y})` }, svg); make("circle", { r: 9 }, g); make("text", { y: -20 }, g).textContent = n; }
     const ship = make("path", { class: "ship", d: "M0-21C8-11 9 0 7 15H-7C-9 0-8-11 0-21Z" }, svg);
     log.textContent = `${PLACES[from][0]} to ${PLACES[to][0]}, course ${String(c.bearing).padStart(3, "0")}°`;
     box.append(map, log); document.documentElement.append(box);

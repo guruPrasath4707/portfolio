@@ -2,7 +2,11 @@
 import heapq, itertools, json, math
 import numpy as np
 from make_chart import depth, S
-PLACES = {"/": (430, 430), "/about": (880, 412), "/work": (1300, 330), "/contact": (1130, 575), "/oasis": (985, 905)}
+PLACES = {
+    "/": (430, 430), "/about": (880, 412), "/work": (1300, 330), "/contact": (1130, 575), "/oasis": (985, 905),
+    "/nautical": (1060, 150), "/innov8": (700, 120), "/aicte": (1180, 420), "/skillradar": (1290, 490),
+    "/pathlight": (700, 890), "/anatomy": (300, 820), "/moon": (180, 180),
+}
 SAFE = 3.2
 near = np.minimum.reduce([np.roll(np.roll(depth, a, 0), b, 1) for a in (-2, 0, 2) for b in (-2, 0, 2)])  # keep clear of the shore
 def wet(x, y): return near[round(y / S), round(x / S)] > SAFE

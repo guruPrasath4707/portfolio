@@ -33,7 +33,7 @@
 
 <main>
   <section class="case-hero" aria-labelledby="case-h">
-    <h1 id="case-h">Oasis IT Store</h1>
+    <h1 id="case-h" data-fx="oasis">Oasis IT Store</h1>
     <div class="case-intro">
       <p class="big">A working sample store for a computer shop on Anna Salai, Chennai, built from the shop's own design mock-up.</p>
       <div>
@@ -99,6 +99,18 @@
     </div>
   </section>
 
+  <section class="band under-water" aria-labelledby="dive-h">
+    <h2 id="dive-h">Below the surface</h2>
+    <p class="intro">What happens when a customer builds a PC and sends it to the shop.</p>
+    <div class="dive">
+      <div class="sea-cut">
+        <div class="depth surface"><p class="mark"><b>At the surface</b> What people see</p><div class="node" data-node="build"><h3>The PC builder</h3><p>Choose a use, then swap any part. Next.js.</p></div><div class="node" data-node="staff"><h3>The staff page</h3><p>Where the shop updates prices and stock.</p></div></div>
+        <div class="depth middle"><p class="mark"><b>Midwater</b> Where the rules live</p><div class="node" data-node="rules"><h3>8 fit checks</h3><p>Socket, memory, graphics, cabinet size, card length, power and cooling.</p></div><div class="node" data-node="sum"><h3>The order</h3><p>Adds parts, add-ons and the total, and writes the message.</p></div></div>
+        <div class="depth bed"><p class="mark"><b>On the seabed</b> What is kept</p><div class="node" data-node="parts"><h3>The parts list</h3><p>63 products with sizes, sockets and prices.</p></div><div class="node" data-node="wa"><h3>The shop’s WhatsApp</h3><p>The finished order arrives here.</p></div></div>
+      </div>
+      <div class="trip"><button class="btn btn-main" type="button">Follow one request</button><ol><li data-at="build">A customer picks “1440p gaming”.</li><li data-at="parts">Eight parts that suit it are read from the list.</li><li data-at="rules">They swap the processor. The board no longer fits, and the builder says why.</li><li data-at="sum">Once every check passes, the order is written out with its total.</li><li data-at="wa">It opens in WhatsApp, ready to send to the shop.</li><li data-at="staff">Staff confirm it, and change a price themselves when it changes.</li></ol></div>
+    </div>
+  </section>
   <section class="case-next" aria-labelledby="next-h">
     <h2 id="next-h">What's sample, and what launch needs</h2>
     <div class="case-cols">
@@ -106,7 +118,7 @@
       <div><h3>To go live</h3><p>The shop's real prices, stock and photos, a payment provider, a staff login, and the shop's own domain.</p></div>
     </div>
     <p class="connect-big">Want one like it?</p>
-    <p class="cta-row"><a class="btn btn-main" href="/contact">Write to me</a> <a class="btn" href="/work">See my other work</a></p>
+    <p class="cta-row"><a class="btn btn-main" href="/contact">Write to me</a> <a class="btn" href="/innov8">Next: INNOV8 Club</a></p>
   </section>
 </main>
 
@@ -117,5 +129,7 @@
 </footer>
 <script src="/app.js" defer></script>
 <script src="/oasis.js" defer></script>
+<script src="/letters.js" defer></script>
+<script src="/case.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SkillRadar India, a case study, Guru Prasath N</title>
+  <meta name="description" content="How SkillRadar India compares hiring demand with training supply, and why more training seats don’t always help in time.">
+  <link rel="canonical" href="https://guru-prasath-n.vercel.app/skillradar">
+  <meta property="og:title" content="SkillRadar India, a case study">
+  <meta property="og:description" content="How SkillRadar India compares hiring demand with training supply, and why more training seats don’t always help in time.">
+  <meta property="og:image" content="https://guru-prasath-n.vercel.app/img/og.jpg">
+  <meta property="og:url" content="https://guru-prasath-n.vercel.app/skillradar">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f6f9f8">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/besley.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/cabin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <script>
+    document.documentElement.classList.add("js");
+    try { if (localStorage.theme === "night") document.documentElement.dataset.theme = "night"; } catch (e) {}
+  </script>
+  <script src="/travel.js"></script>
+</head>
+<body>
+<a class="skip" href="#case-h">Skip to content</a>
+<div class="scale" aria-hidden="true"></div>
+<header class="top">
+  <a class="home" href="/">Guru Prasath N</a>
+  <nav aria-label="Main"><a href="/work">Work</a><a href="/about">About</a><a href="/contact">Contact</a><button class="night" type="button" aria-pressed="false"><i aria-hidden="true"></i><span>Night</span></button></nav>
+</header>
+<main>
+  <section class="case-hero" aria-labelledby="case-h">
+    <h1 id="case-h" data-fx="skillradar">SkillRadar India</h1>
+    <div class="case-intro"><p class="big">India trains millions of people. Are they being trained for the jobs that exist?</p><div><p>SkillRadar puts hiring demand and training supply side by side, so planners can see a mismatch early and job seekers can see which skill to learn next. Built for Smart India Hackathon 2026.</p><p class="cta"><a class="btn" href="#try">Try it here</a></p></div></div>
+    <figure class="shot"><img src="/img/work-skillradar-720.webp" srcset="/img/work-skillradar-720.webp 720w, /img/work-skillradar-1280.webp 1280w" sizes="(max-width: 760px) 92vw, 94vw" width="1600" height="1000" fetchpriority="high" alt="SkillRadar demand and supply screen with a clear warning that the planning data is synthetic"><figcaption>The real app. The amber notice is part of it: planning figures are made up, and it says so.</figcaption></figure>
+  </section>
+  <section class="case-row try" id="try" aria-labelledby="try-h">
+    <div><h2 id="try-h">Will more training seats fix it?</h2><p>An invented district needs 100 skilled people a month and gets 62. Add training seats and see if the gap closes.</p><p>Then make the course longer. If training takes as long as your plan, extra seats change nothing in time, and the app won’t pretend that they do.</p></div>
+    <div><div class="fit" data-demo="skillradar">
+        <label for="d-seats">Extra training seats a year: <output for="d-seats"></output></label><input type="range" id="d-seats" min="0" max="1000" step="25" value="150">
+        <label for="d-lead">Months before the first students finish: <output for="d-lead"></output></label><input type="range" id="d-lead" min="0" max="12" value="3">
+        <label for="d-plan">Planning ahead</label><select id="d-plan"><option value="3">3 months</option><option value="6" selected>6 months</option><option value="12">12 months</option></select>
+        <div class="bars" aria-hidden="true"><i></i><b></b><b class="extra"></b></div>
+        <p class="say" role="status"></p>
+        <p class="note">Assumes 75% finish the course and 70% of those take a matching job.</p>
+      </div><noscript><p class="note">This part needs JavaScript.</p></noscript></div>
+  </section>
+
+  <section class="band under-water" aria-labelledby="dive-h">
+    <h2 id="dive-h">Below the surface</h2>
+    <p class="intro">Everything runs on one machine. A résumé dropped into the matcher never goes to a cloud service.</p>
+    <div class="dive">
+      <div class="sea-cut">
+        <div class="depth surface"><p class="mark"><b>At the surface</b> What people see</p><div class="node" data-node="seeker"><h3>For job seekers</h3><p>Jobs, skill gaps, a résumé matcher and learning paths. React.</p></div><div class="node" data-node="admin"><h3>For planners</h3><p>Shortages, what-if scenarios and data checks.</p></div></div>
+        <div class="depth middle"><p class="mark"><b>Midwater</b> Where the rules live</p><div class="node" data-node="api"><h3>The API</h3><p>More than 70 operations, with role checks. FastAPI.</p></div><div class="node" data-node="model"><h3>The models</h3><p>Skill extraction, occupation matching and forecasts.</p></div></div>
+        <div class="depth bed"><p class="mark"><b>On the seabed</b> What is kept</p><div class="node" data-node="db"><h3>The database</h3><p>31 tables: 3,450 occupations, 1,904 skills and 2,500 job postings. SQLite.</p></div><div class="node" data-node="ref"><h3>Reference data</h3><p>Each file is checked before it is let in.</p></div></div>
+      </div>
+      <div class="trip"><button class="btn btn-main" type="button">Follow one request</button><ol><li data-at="ref">A reference file is checked and loaded.</li><li data-at="db">Occupations, skills and postings are stored and linked.</li><li data-at="model">Five forecasting methods compete, using only the past.</li><li data-at="api">The API adds a label to anything that is made up.</li><li data-at="admin">A planner sees which trades may run short.</li><li data-at="seeker">A job seeker sees which skill to learn first.</li></ol></div>
+    </div>
+  </section>
+  <section class="band" aria-labelledby="hard-h">
+    <h2 id="hard-h">The hard parts</h2>
+    <div class="hard"><div><h3>Forecasts have to earn their place</h3><p>A clever model isn’t always better than “same as last month”. Each one is tested against simple methods, using past data only, so the future never leaks into the test.</p></div><div><h3>Missing is not zero</h3><p>If nobody knows how many people were trained, the app says so. Treating unknown as zero would invent a shortage.</p></div><div><h3>Not everything can be subtracted</h3><p>Job adverts minus student enrolments is not a skills gap. The app compares only numbers that measure the same kind of thing.</p></div></div>
+  </section>
+  <section class="band shore" aria-labelledby="limit-h">
+    <h2 id="limit-h">What it can’t do yet</h2>
+    <p>It is a working hackathon prototype, not a government service. Planning figures are synthetic, and the source of the job postings still needs an independent check.</p>
+    <p class="cta"><a class="btn btn-main" href="/pathlight">Next: Pathlight</a> <a class="btn" href="/contact">Write to me</a></p>
+  </section>
+</main>
+<footer class="foot">
+  <span>© 2027 Guru Prasath N</span>
+  <span>The chart is drawn by code and is not for navigation.</span>
+  <a href="mailto:gurunagarajan2007@gmail.com">gurunagarajan2007@gmail.com</a>
+</footer>
+<script src="/app.js" defer></script>
+<script src="/letters.js" defer></script>
+<script src="/case.js" defer></script>
+</body>
+</html>

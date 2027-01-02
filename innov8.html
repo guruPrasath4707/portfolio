@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>INNOV8 Club, a case study, Guru Prasath N</title>
+  <meta name="description" content="How the INNOV8 Club website turns a registration form into a journey, and keeps applicants’ details private.">
+  <link rel="canonical" href="https://guru-prasath-n.vercel.app/innov8">
+  <meta property="og:title" content="INNOV8 Club, a case study">
+  <meta property="og:description" content="How the INNOV8 Club website turns a registration form into a journey, and keeps applicants’ details private.">
+  <meta property="og:image" content="https://guru-prasath-n.vercel.app/img/og.jpg">
+  <meta property="og:url" content="https://guru-prasath-n.vercel.app/innov8">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f6f9f8">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/besley.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/cabin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <script>
+    document.documentElement.classList.add("js");
+    try { if (localStorage.theme === "night") document.documentElement.dataset.theme = "night"; } catch (e) {}
+  </script>
+  <script src="/travel.js"></script>
+</head>
+<body>
+<a class="skip" href="#case-h">Skip to content</a>
+<div class="scale" aria-hidden="true"></div>
+<header class="top">
+  <a class="home" href="/">Guru Prasath N</a>
+  <nav aria-label="Main"><a href="/work">Work</a><a href="/about">About</a><a href="/contact">Contact</a><button class="night" type="button" aria-pressed="false"><i aria-hidden="true"></i><span>Night</span></button></nav>
+</header>
+<main>
+  <section class="case-hero" aria-labelledby="case-h">
+    <h1 id="case-h" data-fx="innov8">INNOV8 Club</h1>
+    <div class="case-intro"><p class="big">Nobody enjoys a registration form. So each club domain got a journey instead.</p><div><p>INNOV8 is a student club at SRMIST Ramapuram. Its website tells people what the club does and takes first-wave registrations. Film Technology is a story you scroll through. Gaming Technology is a tour you play through.</p><p class="cta"><a class="btn btn-main" href="https://innov8-club.vercel.app" target="_blank" rel="noopener">Visit the live site</a> <a class="btn" href="#try">Try it here</a></p></div></div>
+    <figure class="shot"><img src="/img/work-innov8-720.webp" srcset="/img/work-innov8-720.webp 720w, /img/work-innov8-1280.webp 1280w" sizes="(max-width: 760px) 92vw, 94vw" width="1280" height="800" fetchpriority="high" alt="INNOV8 Club home page with the headline Make what's next beside a sphere of purple particles"></figure>
+  </section>
+  <section class="case-row try" id="try" aria-labelledby="try-h">
+    <div><h2 id="try-h">Warm up first</h2><p>The Gaming journey has a 12-second bug hunt before the form. This is a small version of it.</p><p>In the real one the score stays on your device and is never sent to the club. It is only there to make you smile before you fill anything in.</p></div>
+    <div><div class="fit" data-demo="innov8">
+        <div class="hunt" aria-label="Bug hunt"></div>
+        <p class="say" role="status">Twelve seconds. Click or tap every bug you see.</p>
+        <button class="btn btn-main" type="button">Start the hunt</button>
+      </div><noscript><p class="note">This part needs JavaScript.</p></noscript></div>
+  </section>
+
+  <section class="band under-water" aria-labelledby="dive-h">
+    <h2 id="dive-h">Below the surface</h2>
+    <p class="intro">A registration holds a student’s personal details, so most of the work is in what happens after they press Send.</p>
+    <div class="dive">
+      <div class="sea-cut">
+        <div class="depth surface"><p class="mark"><b>At the surface</b> What people see</p><div class="node" data-node="site"><h3>The club site</h3><p>Domains, journeys and the form. React.</p></div><div class="node" data-node="desk"><h3>The review desk</h3><p>Where the club’s team reads applications.</p></div></div>
+        <div class="depth middle"><p class="mark"><b>Midwater</b> Where the rules live</p><div class="node" data-node="check"><h3>The checks</h3><p>Is registration open? Is it complete? Has this person applied already? Express.</p></div><div class="node" data-node="mail"><h3>The postman</h3><p>Sends confirmations, with signed links for event replies.</p></div></div>
+        <div class="depth bed"><p class="mark"><b>On the seabed</b> What is kept</p><div class="node" data-node="db"><h3>Registrations</h3><p>One record per student. MongoDB.</p></div></div>
+      </div>
+      <div class="trip"><button class="btn btn-main" type="button">Follow one request</button><ol><li data-at="site">A student finishes the journey, agrees to the privacy note and sends the form.</li><li data-at="check">The server checks every field again and looks for an earlier application.</li><li data-at="db">The registration is saved. From here it can’t be lost.</li><li data-at="mail">Only then is the confirmation email sent.</li><li data-at="desk">A reviewer signs in and reads it. The public never can.</li></ol></div>
+    </div>
+  </section>
+  <section class="band" aria-labelledby="hard-h">
+    <h2 id="hard-h">The hard parts</h2>
+    <div class="hard"><div><h3>Save first, email second</h3><p>Email services fail. The registration is saved before any email is tried, so a failed email never costs a student their place.</p></div><div><h3>Two journeys, one form underneath</h3><p>Film asks about roles and software, Gaming about engines and genres. Both end in the same kind of record, so reviewers don’t need two systems.</p></div><div><h3>Private by default</h3><p>The public site can send an application but can never read one back. Five admin roles decide who sees what.</p></div></div>
+  </section>
+  <section class="band shore" aria-labelledby="limit-h">
+    <h2 id="limit-h">What it can’t do yet</h2>
+    <p>Only Film and Gaming have a journey of their own so far. The other domains still use the plain form.</p>
+    <p class="cta"><a class="btn btn-main" href="/aicte">Next: AICTE Monitor</a> <a class="btn" href="/contact">Write to me</a></p>
+  </section>
+</main>
+<footer class="foot">
+  <span>© 2027 Guru Prasath N</span>
+  <span>The chart is drawn by code and is not for navigation.</span>
+  <a href="mailto:gurunagarajan2007@gmail.com">gurunagarajan2007@gmail.com</a>
+</footer>
+<script src="/app.js" defer></script>
+<script src="/letters.js" defer></script>
+<script src="/case.js" defer></script>
+</body>
+</html>

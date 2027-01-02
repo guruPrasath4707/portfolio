@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AICTE Monitor, a case study, Guru Prasath N</title>
+  <meta name="description" content="How an explainable matcher spots two complaints about the same problem, and why it always leaves the decision to a person.">
+  <link rel="canonical" href="https://guru-prasath-n.vercel.app/aicte">
+  <meta property="og:title" content="AICTE Monitor, a case study">
+  <meta property="og:description" content="How an explainable matcher spots two complaints about the same problem, and why it always leaves the decision to a person.">
+  <meta property="og:image" content="https://guru-prasath-n.vercel.app/img/og.jpg">
+  <meta property="og:url" content="https://guru-prasath-n.vercel.app/aicte">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f6f9f8">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/besley.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/cabin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <script>
+    document.documentElement.classList.add("js");
+    try { if (localStorage.theme === "night") document.documentElement.dataset.theme = "night"; } catch (e) {}
+  </script>
+  <script src="/travel.js"></script>
+</head>
+<body>
+<a class="skip" href="#case-h">Skip to content</a>
+<div class="scale" aria-hidden="true"></div>
+<header class="top">
+  <a class="home" href="/">Guru Prasath N</a>
+  <nav aria-label="Main"><a href="/work">Work</a><a href="/about">About</a><a href="/contact">Contact</a><button class="night" type="button" aria-pressed="false"><i aria-hidden="true"></i><span>Night</span></button></nav>
+</header>
+<main>
+  <section class="case-hero" aria-labelledby="case-h">
+    <h1 id="case-h" data-fx="aicte">AICTE Monitor</h1>
+    <div class="case-intro"><p class="big">Same college. Same problem. Two files on two desks, and nobody finds out.</p><div><p>A student writes to one office, someone else writes to another, in different words. This dashboard, called CivicCase inside, puts every complaint about an institution in one place and points out the ones that look related. Built for Smart India Hackathon 2026.</p><p class="cta"><a class="btn" href="#try">Try it here</a></p></div></div>
+    <figure class="shot"><img src="/img/work-aicte-720.webp" srcset="/img/work-aicte-720.webp 720w, /img/work-aicte-1280.webp 1280w" sizes="(max-width: 760px) 92vw, 94vw" width="2880" height="1640" fetchpriority="high" alt="CivicCase overview: nine open files on two desks, with red tape joining three likely pairs"><figcaption>The real app, running on invented complaints.</figcaption></figure>
+  </section>
+  <section class="case-row try" id="try" aria-labelledby="try-h">
+    <div><h2 id="try-h">Are these the same complaint?</h2><p>These are the matcher’s real rules, running here in your browser. Pick a pair, or write your own.</p><p>There is no AI in it. It is a short list of rules that anyone can read, so an officer can always see why two files were matched.</p></div>
+    <div><div class="fit" data-demo="aicte">
+        <label for="d-pair">Example</label><select id="d-pair"></select>
+        <label for="d-a">Complaint at the first desk</label><textarea id="d-a" rows="2"></textarea>
+        <label for="d-b">Complaint at the second desk</label><textarea id="d-b" rows="2"></textarea>
+        <label class="tick"><input type="checkbox" id="d-same"> Filed under the same category</label>
+        <div class="gauge"><output></output><p>Match score out of 100</p></div>
+        <p class="say" role="status"></p><p class="marked"></p>
+      </div><noscript><p class="note">This part needs JavaScript.</p></noscript></div>
+  </section>
+  <div class="wide"><figure class="shot"><img src="/img/work-aicte-overlap-720.webp" srcset="/img/work-aicte-overlap-720.webp 720w, /img/work-aicte-overlap-1280.webp 1280w" sizes="(max-width: 760px) 92vw, 94vw" width="2880" height="1800" loading="lazy" alt="Overlap review: two complaints side by side with matching words underlined, the score explained and a decision form"><figcaption>What a coordinator sees: the matching words, the score explained, and three choices.</figcaption></figure></div>
+  <section class="band under-water" aria-labelledby="dive-h">
+    <h2 id="dive-h">Below the surface</h2>
+    <p class="intro">The app can suggest. Only a person can decide, and the decision is written down for good.</p>
+    <div class="dive">
+      <div class="sea-cut">
+        <div class="depth surface"><p class="mark"><b>At the surface</b> What people see</p><div class="node" data-node="board"><h3>The dashboard</h3><p>Every open file, by how long it has waited. React.</p></div><div class="node" data-node="review"><h3>Overlap review</h3><p>Two files side by side, with the matching words marked.</p></div></div>
+        <div class="depth middle"><p class="mark"><b>Midwater</b> Where the rules live</p><div class="node" data-node="role"><h3>The role check</h3><p>Viewer, officer or coordinator? The server decides, not the screen. FastAPI.</p></div><div class="node" data-node="match"><h3>The matcher</h3><p>Compares files about one institution held by different desks.</p></div></div>
+        <div class="depth bed"><p class="mark"><b>On the seabed</b> What is kept</p><div class="node" data-node="cases"><h3>Cases</h3><p>Complaints, desks and dates. SQLAlchemy and SQLite.</p></div><div class="node" data-node="log"><h3>The history</h3><p>Who did what, when and why. Nothing is ever erased.</p></div></div>
+      </div>
+      <div class="trip"><button class="btn btn-main" type="button">Follow one request</button><ol><li data-at="board">A coordinator opens the dashboard.</li><li data-at="role">The server checks who they are and what they may do.</li><li data-at="cases">Open cases are read from the database.</li><li data-at="match">Files about the same college are compared. One pair scores 79.</li><li data-at="review">The coordinator reads both and marks them as related, with a reason.</li><li data-at="log">The decision is added to the history. Neither file is closed or moved.</li></ol></div>
+    </div>
+  </section>
+  <section class="band" aria-labelledby="hard-h">
+    <h2 id="hard-h">The hard parts</h2>
+    <div class="hard"><div><h3>Knowing when not to match</h3><p>“Expired” and “not expired” are almost the same sentence. They score 88 on wording, but they contradict each other, so the match is blocked and a person has to look.</p></div><div><h3>Different words, same meaning</h3><p>“Enrolment” and “admission” mean the same thing here, and so do “seats” and “intake”. The matcher knows a short list of these, and the list is open for anyone to check.</p></div><div><h3>319 tests, 22 trick questions</h3><p>The tests cover the server, the data checks and the screens. The matcher also passes all 22 cases of a benchmark written to fool it.</p></div></div>
+  </section>
+  <section class="band shore" aria-labelledby="limit-h">
+    <h2 id="limit-h">What it can’t do yet</h2>
+    <p>It is a student prototype, not an official AICTE system. Every complaint and college in it is invented, and the score sorts a queue: it is not a probability.</p>
+    <p class="cta"><a class="btn btn-main" href="/skillradar">Next: SkillRadar India</a> <a class="btn" href="/contact">Write to me</a></p>
+  </section>
+</main>
+<footer class="foot">
+  <span>© 2027 Guru Prasath N</span>
+  <span>The chart is drawn by code and is not for navigation.</span>
+  <a href="mailto:gurunagarajan2007@gmail.com">gurunagarajan2007@gmail.com</a>
+</footer>
+<script src="/app.js" defer></script>
+<script src="/letters.js" defer></script>
+<script src="/case.js" defer></script>
+</body>
+</html>
