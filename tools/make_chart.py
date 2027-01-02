@@ -60,9 +60,13 @@ rose = lambda c: f'<g transform="translate(560 690)" fill="none" stroke="{c}" st
 T = dict(
   day=dict(deep="#f6f9f8", sh2="#dbeef3", sh1="#bfe0ea", tidal="#a9c79a", land="#f0d48a", coast="#14181c", line="#6f9dab", num="#47626c", rose="#b0127b"),
   night=dict(deep="#0b1a20", sh2="#102830", sh1="#163843", tidal="#2c3f33", land="#3a3020", coast="#8a5a4c", line="#2f5662", num="#7d6a66", rose="#ff6a55"))
-out = sys.argv[1]; os.makedirs(out, exist_ok=True)
-head = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" preserveAspectRatio="xMidYMid slice">'
-txt = lambda c, s: f'<g fill="{c}" font-family="Gill Sans,Cabin,Trebuchet MS,sans-serif" font-style="italic" font-size="14" text-anchor="middle">{s}</g>'
-for name, c in T.items():
-    open(f"{out}/chart-{name}.svg", "w").write(head + f'<path fill="{c["deep"]}" d="M0 0h{W}v{H}H0z"/><path fill="{c["sh2"]}" fill-rule="evenodd" d="{sh2}"/><path fill="{c["sh1"]}" fill-rule="evenodd" d="{sh1}"/><path fill="{c["tidal"]}" fill-rule="evenodd" d="{tidal}"/><path fill="{c["land"]}" fill-rule="evenodd" d="{land}"/><path fill="none" stroke="{c["line"]}" stroke-width=".9" d="{major}"/><path fill="none" stroke="{c["coast"]}" stroke-width="1.6" d="{coastl}"/>{rose(c["rose"])}{txt(c["num"], s1)}</svg>')
-    open(f"{out}/sonar-{name}.svg", "w").write(head + f'<path fill="none" stroke="{c["rose"]}" stroke-width="1" d="{fine}"/>{txt(c["rose"], s2)}</svg>')
+def main():
+    out = sys.argv[1]; os.makedirs(out, exist_ok=True)
+    head = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" preserveAspectRatio="xMidYMid slice">'
+    txt = lambda c, s: f'<g fill="{c}" font-family="Gill Sans,Cabin,Trebuchet MS,sans-serif" font-style="italic" font-size="14" text-anchor="middle">{s}</g>'
+    for name, c in T.items():
+        open(f"{out}/chart-{name}.svg", "w").write(head + f'<path fill="{c["deep"]}" d="M0 0h{W}v{H}H0z"/><path fill="{c["sh2"]}" fill-rule="evenodd" d="{sh2}"/><path fill="{c["sh1"]}" fill-rule="evenodd" d="{sh1}"/><path fill="{c["tidal"]}" fill-rule="evenodd" d="{tidal}"/><path fill="{c["land"]}" fill-rule="evenodd" d="{land}"/><path fill="none" stroke="{c["line"]}" stroke-width=".9" d="{major}"/><path fill="none" stroke="{c["coast"]}" stroke-width="1.6" d="{coastl}"/>{rose(c["rose"])}{txt(c["num"], s1)}</svg>')
+        open(f"{out}/sonar-{name}.svg", "w").write(head + f'<path fill="none" stroke="{c["rose"]}" stroke-width="1" d="{fine}"/>{txt(c["rose"], s2)}</svg>')
+
+if __name__ == "__main__":
+    main()
